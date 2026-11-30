@@ -1,4 +1,0 @@
--- Retired maintenance script.
--- The former version included production identifiers and destructive DELETE statements.
--- This placeholder is intentionally non-executable. Do not run it.
--- Any future cleanup must use a reviewed migration with a current backup and row counts.
