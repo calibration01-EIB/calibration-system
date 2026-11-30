@@ -377,29 +377,6 @@ async function deleteInstrumentPhoto(folder, name, id) {
   finally { hideLoading(); }
 }
 
-// เปิดหน้าสอบเทียบเครื่องชั่ง (balance-cal) พร้อมข้อมูลเครื่องที่เลือก
-function openBalanceCal(id) {
-  const d = (allData || []).find(x => x.id === id);
-  if (!d) { if (typeof showToast === 'function') showToast('ไม่พบเครื่องมือ', 'error'); return; }
-  // เครื่องกรอกมือไม่มี capacity/resolution ตัวเลข และไม่มี range_profile → แปลงจากช่องหลายช่วง
-  // (resolution_text / usage_max / tolerance) ด้วย logic เดียวกับตัว import บัญชีรายการ
-  const reg = (typeof parseBalanceRegister === 'function' ? parseBalanceRegister(d, d.instrument_type) : null) || {};
-  const inst = {
-    from: 'รายการเครื่องมือ',
-    instrument_id: Number(d.id) || null,
-    name: d.instrument_name || '', name_th: '',
-    id_code: d.id_code || '', asset: d.asset_no || '',
-    manufacturer: d.brand || '', model: d.model || '', serial: d.serial_no || '',
-    // capacity_unit มีค่า = พิกัดไม่ใช่หน่วยมวล (ไม่ใช่กรัม) — อย่าส่งให้ cal engine เครื่องชั่ง
-    capacity: (d.capacity_unit ? '' : d.capacity) ?? reg.capacity ?? '', resolution: d.resolution ?? reg.resolution ?? '', accuracy_class: d.accuracy_class || '',
-    user_range: d.range_val || '', cal_type: d.cal_type || '', tolerance: d.tolerance || '', range_profile: d.range_profile || reg.range_profile || null, tolerance_bands: d.tolerance_bands || null,
-    balance_type: d.balance_type || null,   // single | range | interval — ใบบันทึกเปิดมาถูกประเภทเลย
-    section: d.division || '', unit_dept: d.department || '', location: d.location || '',
-    date_recv: '',
-  };
-  window.open('balance-cal.html#inst=' + encodeURIComponent(JSON.stringify(inst)), '_blank');
-}
-
 function openInstrumentDetail(id) {
   const d = allData.find(x => x.id === id);
   if (!d) return;
@@ -418,7 +395,6 @@ function openInstrumentDetail(id) {
   else { statusBadge = '<span class="badge badge-green">🟢 ปกติ</span>'; dueExtra = ` (อีก ${days} วัน)`; }
   const canEdit = currentUser?.role === 'admin' || currentUser?.role === 'editor';
   const openCertCall = `openCertModal(${Number(d.id)||0},'${escapeJsSingle(d.id_code)}','${escapeJsSingle(d.cert_no)}','${escapeJsSingle(d.instrument_name)}')`;
-  const isBalance = letter === 'B' || /ชั่ง|balance/i.test(displayType || d.instrument_type || '');
 
   document.getElementById('instrumentDetailBody').innerHTML = `
     <div class="reg-detail-head">
@@ -437,7 +413,6 @@ function openInstrumentDetail(id) {
         </div>
       </div>
       <div class="reg-detail-actions">
-        ${isBalance && canEdit ? `<button class="btn-view" style="background:#00695C;color:#fff;border-color:#00695C" onclick="closeInstrumentDetail();openBalanceCal(${Number(d.id)||0})">⚖️ สอบเทียบ</button>` : ''}
         ${canEdit ? `<button class="btn-view" onclick="closeInstrumentDetail();openInstrumentModal(${Number(d.id)||0})">✏️ แก้ไข</button>` : ''}
         <button class="btn-view" onclick="closeInstrumentDetail();${openCertCall}">📎 ไฟล์</button>
         <button class="btn-view" onclick="closeInstrumentDetail();openCalHistory(${Number(d.id)||0})">🕘 ประวัติ</button>
@@ -1145,7 +1120,7 @@ async function saveInstrument() {
     cal_status: document.getElementById('iCalStatus')?.value === 'cancelled' ? 'cancelled' : 'active',
   };
   // หมายเหตุ: range_profile / tolerance_bands ไม่อยู่ใน payload แล้ว (ถอด UI ตารางออก 2026-07)
-  // — save จะไม่แตะคอลัมน์เหล่านี้ ค่าเดิมของเครื่อง multi-range ใน DB คงอยู่ให้ balance-cal ใช้ต่อ
+  // — save จะไม่แตะคอลัมน์เหล่านี้ ค่าเดิมของเครื่อง multi-range ใน DB คงอยู่
 
   if (!payload.id_code) {
     setInstrumentModalTab('info');

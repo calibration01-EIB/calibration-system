@@ -179,28 +179,6 @@ td { padding: 5px 10px; border-bottom: 1px solid var(--border); font-size: 12px;
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover { background: var(--surface2); }
 /* ===== CMC table (แท็บ CMC) ===== */
-.cmc-tbl { width: 100%; min-width: 0; border-collapse: collapse; }
-.cmc-tbl thead { background: #00695C; }
-.cmc-tbl thead tr { background: #00695C; }
-.cmc-tbl thead th { background: #00695C !important; color: #fff !important; font-size: 12px !important; font-weight: 800; padding: 11px 16px !important; border-right: 1px solid rgba(255,255,255,.20); text-align: left; text-transform: none; letter-spacing: .02em; white-space: nowrap; }
-.cmc-tbl thead th:last-child { border-right: none; }
-.cmc-tbl thead th:nth-child(2), .cmc-tbl thead th:nth-child(3) { text-align: right; }
-.cmc-tbl thead th:nth-child(2) { width: 150px; }
-.cmc-tbl thead th:nth-child(3) { width: 92px; }
-.cmc-tbl thead th:nth-child(4) { text-align: center; width: 96px; }
-.cmc-tbl tbody td { padding: 10px 16px !important; border-bottom: 1px solid var(--border); border-right: 1px solid #edf4f2; font-size: 12.5px !important; color: var(--text) !important; vertical-align: middle; }
-.cmc-tbl tbody td:last-child { border-right: none; }
-.cmc-tbl tbody tr:last-child td { border-bottom: none; }
-.cmc-tbl tbody tr:nth-child(even) td { background: #fafdfc; }
-.cmc-tbl tbody tr:hover td { background: #eff8f6; }
-.cmc-tbl .cmc-range { font-family: var(--mono); font-weight: 700; letter-spacing: .3px; }
-.cmc-tbl .cmc-val { text-align: right; }
-.cmc-tbl .cmc-pill { display: inline-block; min-width: 66px; text-align: center; padding: 3px 12px; border-radius: 999px; background: var(--green-light); color: var(--green); font-weight: 800; font-size: 12.5px; font-family: var(--mono); }
-.cmc-tbl .cmc-mg { text-align: right; color: var(--text3); font-size: 11px; font-family: var(--mono); }
-.cmc-tbl .cmc-act { text-align: center; white-space: nowrap; }
-.cmc-tbl .b-edit, .cmc-tbl .b-del { width: 28px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 13px; line-height: 1; border: 1px solid; }
-.cmc-tbl .b-edit { background: var(--accent-light); border-color: #bfe0da; color: var(--accent); }
-.cmc-tbl .b-del { background: #fdecea; border-color: #f3c4bf; color: #c0392b; }
 .badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; white-space: nowrap; }
 .badge-red { background: var(--red-light); color: var(--red); }
 .badge-amber { background: var(--amber-light); color: var(--amber); }
@@ -2528,7 +2506,6 @@ body.app-mode textarea:focus {
 </style>
 <!-- ธีมจากดีไซน์ Calibration App — ต้องโหลดหลัง <style> ด้านบนเสมอ -->
 <link rel="stylesheet" href="theme-aqua.css?v=20261123-tool-list1">
-<link rel="stylesheet" href="reference-library.css?v=20260914-reference1">
 <link rel="stylesheet" href="kpi-types.css?v=20260914-kpi1">
 </head>
 <body>
@@ -2587,7 +2564,6 @@ body.app-mode textarea:focus {
         <div class="nav-item" onclick="showPage('audit')" id="nav-audit" style="display:none"><span class="nav-icon">📋</span> Audit Log</div>
         <div class="nav-item" onclick="showPage('cert')" id="nav-cert"><span class="nav-icon">🏷️</span> ออก Cert</div>
         <div class="nav-item" onclick="showPage('repairs')" id="nav-repairs" style="display:flex;align-items:center;justify-content:space-between"><span style="display:flex;align-items:center;gap:10px"><span class="nav-icon">🔧</span> งานซ่อม</span><span id="navRepairBadge" style="display:none;background:#E53935;color:white;font-size:10px;font-weight:600;padding:1px 7px;border-radius:20px;min-width:18px;text-align:center">0</span></div>
-        <div class="nav-item" onclick="showPage('weights')" id="nav-weights"><span class="nav-icon">📜</span> ใบ Cert Reference</div>
       </nav>
       <div class="sidebar-user">
         <div class="user-avatar" id="sidebarInitial">A</div>
@@ -3351,450 +3327,7 @@ body.app-mode textarea:focus {
         <p class="ax-perm-note">ℹ️ กด <b>📥 รับกลับ</b> เมื่อทรัพย์สินกลับเข้าบริษัทแล้ว ระบบจะบันทึกวันเวลาและผู้รับกลับไว้ · ใบที่ยังไม่กดจะนับเป็น "ยังอยู่ข้างนอก" และขึ้นเตือนเมื่อเลยกำหนด</p>
       </div>
 
-      <div id="pageWeights" class="page-content" style="display:none">
-
-        <div class="ax-page-head ref-page-head">
-          <div><h1>ใบ Cert Reference</h1><p>จัดการใบรับรองอ้างอิงและค่ามาตรฐาน แยกตามหมวดและประเภทเครื่องมือ</p></div>
-        </div>
-        <nav class="ref-primary-tabs" aria-label="งานมาตรฐานอ้างอิง">
-          <button type="button" class="sw-tab active" id="swTabCerts" onclick="switchSWTab('certs')">คลังใบรับรอง</button>
-          <button type="button" class="sw-tab" id="swTabCmc" onclick="switchSWTab('cmc')">ขอบข่าย CMC</button>
-          <button type="button" class="sw-tab" id="swTabPresets" onclick="switchSWTab('presets')">พรีเซ็ตจุดสอบเทียบ</button>
-        </nav>
-
-        <section id="refSection" aria-label="คลังใบรับรองอ้างอิง">
-          <div class="ref-summary">
-            <div><span>รายการอ้างอิงทั้งหมด</span><strong id="refTotal">–</strong></div>
-            <button type="button" onclick="refStatFilter('warn')"><span>ครบกำหนดใน 60 วัน</span><strong id="refExpiring" class="ref-number-warn">–</strong></button>
-            <button type="button" onclick="refStatFilter('expired')"><span>หมดอายุ</span><strong id="refExpired" class="ref-number-danger">–</strong></button>
-            <button type="button" onclick="refStatFilter('pending')"><span>ชุดตุ้มรออนุมัติ</span><strong id="refPending">–</strong></button>
-          </div>
-          <p id="refCountsNote" class="ref-counts-note"></p>
-          <div class="ref-layout">
-            <aside class="ref-sidebar"><h2>หมวดมาตรฐาน</h2><nav id="refCategories" aria-label="หมวดมาตรฐาน"></nav>
-              <p class="ref-sidebar-note">เลือกหมวด แล้วกรองประเภทหรือ Class เพื่อดูรายการที่ต้องการ</p>
-            </aside>
-            <div class="ref-main">
-              <div class="ref-list-heading"><div><h2 id="refHeading">ทั้งหมด</h2><span id="refCount">กำลังโหลด…</span></div>
-                <div class="ref-heading-actions">
-                  <button type="button" id="refRefresh" class="ax-ghost-btn" onclick="loadReferencePage()">↻ รีเฟรช</button>
-                  <details class="ref-add-menu" id="refAddMenu" hidden><summary class="ax-primary-btn">＋ เพิ่มใบ Cert</summary>
-                    <div class="ref-add-options"><span>เลือกประเภทมาตรฐาน</span>
-                      <button type="button" onclick="refAdd('weights')">ตุ้มน้ำหนักมาตรฐาน</button>
-                      <button type="button" onclick="refAdd('balance')">เครื่องชั่ง</button>
-                      <button type="button" onclick="refAdd('temperature')">อุณหภูมิ</button>
-                      <button type="button" onclick="refAdd('pressure')">ความดัน</button>
-                      <button type="button" onclick="refAdd('length')">ความยาว / มิติ</button>
-                      <button type="button" onclick="refAdd('electrical')">ไฟฟ้า</button>
-                      <button type="button" onclick="refAdd('other')">อื่น ๆ</button>
-                    </div>
-                  </details>
-                </div>
-              </div>
-              <div class="ref-filters">
-                <label class="ref-search-field"><span>ค้นหาใบรับรอง</span><input id="refSearch" type="search" placeholder="เลข Cert, ชื่อเครื่องมือ, ชุดมาตรฐาน หรือ S/N" oninput="refApplyFilters()"></label>
-                <div class="ref-filter-options">
-                  <label><span>ประเภทเครื่องมือ</span><select id="refType" onchange="refApplyFilters()"><option value="">ทุกประเภท</option></select></label>
-                  <label id="refGradeField" hidden><span>Class / Grade</span><select id="refGrade" onchange="refApplyFilters()"><option value="">ทุก Class / Grade</option></select></label>
-                  <label><span>สถานะ</span><select id="refStatus" onchange="refApplyFilters()">
-                    <option value="">ทุกสถานะ</option><option value="ok">ยังไม่ครบกำหนด</option><option value="warn">ครบกำหนดใน 60 วัน</option>
-                    <option value="expired">หมดอายุ</option><option value="pending">ชุดตุ้มรออนุมัติ</option><option value="superseded">มีใบใหม่แทน</option><option value="nodue">ไม่ระบุวันครบกำหนด</option>
-                  </select></label>
-                  <button type="button" class="ref-reset" onclick="refResetFilters()">ล้างตัวกรอง</button>
-                </div>
-              </div>
-              <div id="refLoadNote" class="ref-load-note" role="status" hidden></div>
-              <div class="ref-list">
-                <div class="ref-list-columns" aria-hidden="true"><span>มาตรฐาน / ใบรับรอง</span><span>ประเภท</span><span>ครบกำหนด</span><span>สถานะ</span><span></span></div>
-                <div id="refResults"></div>
-                <div class="ref-list-footer"><span id="refPageLabel"></span><div id="refPagerButtons" hidden>
-                  <button id="refPrev" type="button" onclick="refGoPage(-1)">ก่อนหน้า</button><button id="refNext" type="button" onclick="refGoPage(1)">ถัดไป</button>
-                </div></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div class="modal-overlay" id="refWeightModal" role="dialog" aria-modal="true" aria-labelledby="refWeightTitle" onclick="if(event.target===this)refCloseWeightDetail()" onkeydown="if(event.key==='Escape')refCloseWeightDetail()">
-          <div class="modal-box ref-weight-modal"><div class="modal-header"><h3 id="refWeightTitle">รายละเอียดชุดตุ้ม</h3><button type="button" id="refWeightClose" class="btn-close" aria-label="ปิดรายละเอียด" onclick="refCloseWeightDetail()">×</button></div><div class="modal-body" id="refWeightBody"></div></div>
-        </div>
-
-        <!-- ===== SECTION: STANDARD CERTS (รวมเข้ากับ set-view แล้ว) ===== -->
-        <div id="scSection" style="display:none">
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
-            <div style="background:#00695C;border-radius:14px;padding:14px 16px">
-              <div style="font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">ใบ Cert ทั้งหมด</div>
-              <div style="font-size:26px;font-weight:700;color:white;line-height:1" id="scTotal">–</div>
-            </div>
-            <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)">
-              <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">ใช้งานอยู่</div>
-              <div style="font-size:26px;font-weight:700;color:var(--green);line-height:1" id="scOk">–</div>
-            </div>
-            <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)">
-              <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">ใกล้หมดอายุ</div>
-              <div style="font-size:26px;font-weight:700;color:var(--amber);line-height:1" id="scWarn">–</div>
-            </div>
-            <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)">
-              <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">หมดอายุ/มีใบใหม่แทน</div>
-              <div style="font-size:26px;font-weight:700;color:var(--red);line-height:1" id="scExpired">–</div>
-            </div>
-          </div>
-
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-            <input id="scSearch" type="search" placeholder="🔍 ค้นหา Cert No., ชุดมาตรฐาน, S/N, รายการ..." oninput="renderSC()"
-              style="flex:1;min-width:200px;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);outline:none">
-            <select id="scCatFilter" onchange="renderSC()" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);outline:none;min-width:130px">
-              <option value="">ทุกประเภท</option>
-            </select>
-            <select id="scStatusFilter" onchange="renderSC()" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);outline:none;min-width:140px">
-              <option value="">ทุกสถานะ</option>
-              <option value="ok">✅ ใช้งานอยู่</option>
-              <option value="warn">⚠️ ใกล้หมดอายุ</option>
-              <option value="expired">❌ หมดอายุ</option>
-              <option value="superseded">🔄 มีใบใหม่แทน</option>
-            </select>
-            <button id="scAddBtn" onclick="openSCEdit(null)" style="padding:8px 18px;background:#00695C;color:white;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">+ เพิ่มใบ Cert</button>
-          </div>
-
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)">
-            <div class="table-wrap" style="max-height:calc(100vh - 380px)">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Certificate</th>
-                    <th>ประเภท</th>
-                    <th>ชุดมาตรฐาน</th>
-                    <th>Class/Grade</th>
-                    <th>S/N</th>
-                    <th>จุดวัด</th>
-                    <th>วันสอบเทียบ</th>
-                    <th>ครบกำหนด</th>
-                    <th>สถานะ</th>
-                  </tr>
-                </thead>
-                <tbody id="scTableBody"><tr><td colspan="9" class="no-data">กำลังโหลด...</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-          <div style="margin-top:10px;font-size:12px;color:var(--text3)">💡 คลิกใบ Cert เพื่อดูตารางผลวัดรายจุด — โมดูลสอบเทียบจะใช้<strong>ใบล่าสุดที่ยังไม่หมดอายุ</strong>ของแต่ละชุดมาตรฐานเสมอ</div>
-        </div>
-
-        <!-- ===== SECTION: STANDARD WEIGHTS / ใบ Cert Reference (set-view) ===== -->
-        <div id="swSection" style="display:none">
-
-        <style>
-          .sw-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
-          .sw-sethead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#e8f5f3;border-bottom:1px solid var(--border);flex-wrap:wrap}
-          .sw-setcode{font-family:monospace;font-weight:700;color:#0b5e6d;font-size:14px}
-          .sw-setmeta{color:var(--text3);font-size:12px} .sw-setcnt{margin-left:auto;color:var(--text3);font-size:12px}
-          .sw-tw{overflow-x:auto}
-          table.sw-tbl{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
-          /* หัวตารางถูก global override เป็นพื้นเขียวเข้ม → เส้นคั่นต้องเป็นขาวโปร่งถึงจะเห็น
-             ช่องหัวกลุ่มที่ "ว่าง" ถูกแยกเป็นช่องๆ (ดู renderSW) → เส้น border-right ลากยาวเต็ม 2 แถว
-             ส่วนกลุ่มที่ "มีข้อความ" ใช้ colspan เดียว → เส้นคั่นย่อยมีแค่ในแถวล่าง = ขีดสั้น */
-          .sw-grp th{padding:4px 8px;text-align:center;font-size:10.5px;font-weight:700;border-right:1px solid rgba(255,255,255,.5)!important;border-bottom:0!important}
-          .sw-cols th{padding:5px 8px;text-align:center;font-size:10.5px;font-weight:600;border-right:1px solid rgba(255,255,255,.5)!important}
-          /* เส้นขีดสั้นใต้หัวข้อกลุ่ม (แถวล่าง) ให้ชัดขึ้น + เส้นคั่นระหว่างกลุ่มเข้มกว่า */
-          .sw-cols th:nth-child(5),.sw-cols th:nth-child(10),.sw-cols th:nth-child(12),
-          .sw-grp .sw-h-cur,.sw-grp .sw-h-prev,.sw-grp .sw-h-drift{border-left:1px solid rgba(255,255,255,.6)!important}
-          .sw-tbl tbody td{padding:5px 8px;text-align:center;border-bottom:1px solid #e1eae8;border-right:1px solid #dce6e3}
-          .sw-tbl thead th:last-child,.sw-tbl tbody td:last-child{border-right:none!important}
-          .sw-tbl tbody tr:last-child td{border-bottom:none}
-          .sw-tbl tbody tr:nth-child(even):not(.sw-pending){background:#fafcfb}
-          .sw-tbl tbody tr:hover{background:#eef6f4}
-          .sw-tbl tbody tr.sw-pending{background:#fffbf0}
-          .sw-nom{text-align:left!important;font-weight:700} .sw-idc{font-family:monospace;font-size:11px}
-          td.sw-cur{background:#f3faf9} td.sw-prev{background:#f8f5fd;color:#555}
-          /* เส้นคั่นกลุ่มในตัวตาราง (body): ค่าแก้(ปัจจุบัน)=5, ค่าแก้(ครั้งก่อน)=10, Drift=12 */
-          .sw-tbl tbody td:nth-child(5),.sw-tbl tbody td:nth-child(10),.sw-tbl tbody td:nth-child(12){border-left:1px solid #c6d4d0}
-          .sw-pill{display:inline-block;padding:1px 7px;border-radius:20px;font-size:10.5px;font-weight:700}
-          .sw-pill.u,.sw-pill.ap{background:#e2f5ec;color:#0f7a52} .sw-pill.d,.sw-pill.wait{background:#fdf0db;color:#9a6112} .sw-pill.n{background:#eef0f0;color:#90a39e}
-          .sw-btn{border:none;border-radius:7px;padding:3px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
-          .sw-btn.approve{background:#0f7a52;color:#fff} .sw-btn.sm{padding:2px 8px;font-size:11px}
-          .sw-link{color:var(--accent);cursor:pointer;font-size:11px;text-decoration:underline}
-          .sw-i{cursor:pointer;margin:0 3px;font-size:14px}
-        </style>
-
-        <!-- KPI Cards -->
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
-          <div style="background:#00695C;border-radius:14px;padding:16px 18px"><div style="font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">ตุ้มทั้งหมด</div><div style="font-size:28px;font-weight:700;color:white;line-height:1" id="swTotal">–</div></div>
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)"><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">✅ อนุมัติแล้ว</div><div style="font-size:28px;font-weight:700;color:var(--green);line-height:1" id="swOk">–</div></div>
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)"><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">🟡 รออนุมัติ</div><div style="font-size:28px;font-weight:700;color:var(--amber);line-height:1" id="swWarn">–</div></div>
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)"><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">❌ หมดอายุ</div><div style="font-size:28px;font-weight:700;color:var(--red);line-height:1" id="swExpired">–</div></div>
-        </div>
-
-        <div style="background:#eef4f3;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:var(--text3)">
-          💡 <b>1 ใบ Cert = 1 ชุด</b> — กรอกข้อมูลใบ Cert (เลขที่/วันสอบ/ครบกำหนด/Class) <b>ครั้งเดียว</b> แล้วใส่ลูกตุ้มเป็นแถวข้างใน · มีค่า <b>ปัจจุบัน + ครั้งก่อน</b> → คิด Drift / Dₛ ให้ · ต้อง <b style="color:var(--green)">อนุมัติ</b> ก่อนจึงดึงไปใช้สอบเทียบได้ (admin)
-        </div>
-
-        <!-- Filter bar -->
-        <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-          <input id="swSearch" type="search" placeholder="🔍 ค้นหา ID.No, S/N, ค่าพิกัด, Cert No." style="flex:1;min-width:200px;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);outline:none" oninput="filterSW()">
-          <select id="swSetFilter" onchange="filterSW()" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);outline:none;min-width:140px"><option value="">ทุกชุด</option></select>
-          <select id="swStatusFilter" onchange="filterSW()" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);outline:none;min-width:150px">
-            <option value="">ทุกสถานะ</option>
-            <option value="approved">✅ อนุมัติแล้ว</option>
-            <option value="draft">🟡 รออนุมัติ</option>
-            <option value="expired">❌ หมดอายุ</option>
-          </select>
-          <button onclick="openSWSetModal(null)" style="padding:8px 18px;background:#00695C;color:white;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">+ เพิ่มใบ Cert / ชุด</button>
-        </div>
-
-        <div id="swSets"><div class="no-data" style="padding:20px">กำลังโหลด...</div></div>
-        </div><!-- /swSection -->
-
-        <!-- ===== SECTION: CMC SCOPE ===== -->
-        <div id="cmcSection" style="display:none">
-          <div style="background:#eef0fb;border:1px solid #534ab740;border-radius:14px;padding:14px 16px;margin-bottom:14px;color:#3b3680;font-size:13px;line-height:1.6">
-            📐 <b>CMC (Calibration and Measurement Capability)</b> — ความสามารถการวัดที่ดีที่สุดที่ห้องปฏิบัติการได้รับการรับรอง (ISO/IEC 17025)<br>
-            ตอนออกผลสอบเทียบ ถ้า <b>U ที่คำนวณได้ ≤ CMC</b> ของช่วงพิกัดนั้น จะ<b>รายงานเป็นค่า CMC แทน</b> (รายงานดีกว่าความสามารถที่รับรองไม่ได้)
-          </div>
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)">
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-              <label style="font-size:13px;font-weight:600">ชุด CMC:</label>
-              <select id="cmcSetList" onchange="selectCmcSet(this.value)" style="padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;min-width:300px;outline:none"></select>
-              <button id="cmcSetAddBtn" onclick="openSetEdit(null)" style="padding:8px 14px;background:#00695C;color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer">+ ชุดใหม่</button>
-              <button id="cmcSetEditBtn" onclick="openSetEdit(cmcCurrentSetId)" style="padding:8px 14px;background:#455A64;color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:13px;cursor:pointer">✏️ แก้ชุด</button>
-              <button id="cmcSetDelBtn" onclick="deleteCmcSet()" style="padding:8px 14px;background:#B71C1C;color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:13px;cursor:pointer">🗑️ ลบชุด</button>
-              <button id="cmcRowAddBtn" onclick="openRowEdit(null)" style="margin-left:auto;padding:8px 14px;background:#1565C0;color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer">+ เพิ่มแถว</button>
-            </div>
-            <div id="cmcSetMeta" style="font-size:12px;color:var(--text2);margin-top:8px"></div>
-          </div>
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)">
-            <div class="table-wrap" style="max-height:calc(100vh - 380px)">
-              <table class="cmc-tbl">
-                <thead><tr><th>ช่วง / จุด</th><th>CMC</th><th>= mg</th><th>จัดการ</th></tr></thead>
-                <tbody id="cmcTableBody"><tr><td colspan="4" class="no-data">กำลังโหลด...</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-          <div style="margin-top:10px;font-size:12px;color:var(--text3)">💡 ช่วงพิกัดใช้เกณฑ์ "จาก &lt; ค่าพิกัด ≤ ถึง" · ค่าและหน่วยจะถูกดึงไปใช้อัตโนมัติตอนคำนวณ Uncertainty</div>
-        </div><!-- /cmcSection -->
-
-        <div id="presetSection" style="display:none">
-          <div style="background:#eef0fb;border:1px solid #534ab740;border-radius:14px;padding:14px 16px;margin-bottom:14px;color:#3b3680;font-size:13px;line-height:1.6">
-            📋 <b>พรีเซ็ทจุดสอบเทียบ</b> — ชุดจุดทดสอบมาตรฐานตามช่วงพิกัด (หน่วยกรัม)<br>
-            หน้าสอบเทียบ <b>เลือกพรีเซ็ทเองจาก dropdown</b> (เครื่องที่ไม่เคยสอบเริ่มจากว่าง ไม่มีข้อมูลตัวอย่าง) → คืน <b>จุดทดสอบ + ตุ้ม + 3.1–3.5</b> (Preload / Repeatability / Eccentricity / Tare) ให้ครบ แก้ไขได้<br>
-            💡 ช่อง "เพิ่มพรีเซ็ท" ที่นี่ตั้งได้แค่ <b>จุดทดสอบ</b> · ถ้าต้องการพรีเซ็ทเต็ม (ตุ้ม 🔩 + 3.1–3.5 ⚙️) ให้ไปจัดจุด+ติ๊กตุ้ม+ตั้ง 3.1–3.5 ในหน้าสอบเทียบ แล้วกดปุ่ม <b>"บันทึกจุด+ตุ้มเป็นพรีเซ็ท"</b>
-          </div>
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-            <input id="presetSearch" type="search" placeholder="🔍 ค้นหาชื่อพรีเซ็ท" oninput="renderCalPresets()"
-              style="flex:1;min-width:200px;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);outline:none">
-            <button id="presetAddBtn" onclick="openPresetEdit(null)" style="padding:8px 18px;background:#00695C;color:white;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">+ เพิ่มพรีเซ็ท</button>
-          </div>
-          <div style="background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)">
-            <div class="table-wrap" style="max-height:calc(100vh - 380px)">
-              <table>
-                <thead><tr><th>ชื่อพรีเซ็ท</th><th>ช่วงพิกัด</th><th style="text-align:right">จำนวนจุด</th><th>จุดสอบ (g)</th><th></th></tr></thead>
-                <tbody id="presetTableBody"><tr><td colspan="5" class="no-data">กำลังโหลด...</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-          <div style="margin-top:10px;font-size:12px;color:var(--text3)">💡 พิกัดในช่วง "จาก &lt; พิกัดเครื่อง ≤ ถึง" จะถูก auto-match · จุดคั่นด้วยจุลภาค เช่น 1, 2, 5, 10, 20</div>
-        </div><!-- /presetSection -->
-      </div>
-
-      <!-- หน้า ทะเบียนงานสอบเทียบตุ้มน้ำหนัก -->
-      <!-- MODAL: Standard Cert Detail -->
-      <div class="modal-overlay" id="scDetailModal" onclick="if(event.target===this)closeSCDetail()">
-        <div class="modal-box" style="max-width:900px">
-          <div class="modal-header"><h3>📜 รายละเอียดใบ Cert Reference</h3><button class="btn-close" onclick="closeSCDetail()">×</button></div>
-          <div class="modal-body" id="scDetailBody" style="padding:16px 20px 20px"></div>
-        </div>
-      </div>
-
-      <!-- MODAL: Standard Cert Edit -->
-      <div class="modal-overlay" id="scEditModal" onclick="if(event.target===this)closeSCEdit()">
-        <div class="modal-box" style="max-width:900px">
-          <div class="modal-header"><h3 id="scEditTitle">เพิ่มใบ Cert</h3><button class="btn-close" onclick="closeSCEdit()">×</button></div>
-          <div class="modal-body" style="padding:16px 20px">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" class="sc-form">
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">Certificate No. *</label><input id="scCertNo" type="text" placeholder="MM-0161-22" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ชุดมาตรฐาน (ID ภายใน) *</label><input id="scSetCode" type="text" placeholder="E2-CLCLRS01" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ประเภทเครื่องมือมาตรฐาน</label>
-                <select id="scCategory" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;margin-top:4px">
-                  <option>ตุ้มน้ำหนักมาตรฐาน</option><option>เครื่องชั่ง</option><option>อุณหภูมิ</option><option>ความดัน</option><option>ความยาว/มิติ</option><option>ไฟฟ้า</option><option>อื่นๆ</option>
-                </select></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">รายการ (Measurement item)</label><input id="scItem" type="text" placeholder="Weight set (1 mg to 1 kg)" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ผู้ผลิต</label><input id="scManufacturer" type="text" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">Class / Grade</label><input id="scClass" type="text" placeholder="E2, Reference, 0.025 %FS" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">Serial Number</label><input id="scSerial" type="text" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ห้องปฏิบัติการ (Issued by)</label><input id="scLab" type="text" placeholder="NIMT — Mass Laboratory" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">วันที่สอบเทียบ</label><input id="scMeasDate" type="date" onchange="scAutoDue()" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                <div><label style="font-size:12px;font-weight:600;color:var(--text2)">รอบ (ปี)</label><input id="scInterval" type="number" value="2" min="1" onchange="scAutoDue()" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-                <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ครบกำหนด</label><input id="scDueDate" type="date" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              </div>
-              <div style="grid-column:1/-1"><label style="font-size:12px;font-weight:600;color:var(--text2)">สภาวะแวดล้อม / หมายเหตุ</label><textarea id="scRemark" rows="2" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px;resize:vertical"></textarea></div>
-              <div style="grid-column:1/-1"><label style="font-size:12px;font-weight:600;color:var(--text2)">แนบไฟล์ใบ Cert (PDF)</label><input id="scFile" type="file" accept=".pdf,image/*" style="width:100%;margin-top:4px;font-size:13px;font-family:var(--font)"></div>
-            </div>
-
-            <div style="display:flex;align-items:center;justify-content:space-between;margin:16px 0 6px">
-              <strong style="font-size:13px">ตารางผลวัด (ตามใบ Cert)</strong>
-              <button class="btn-view" type="button" onclick="addSCRow()">+ เพิ่มแถว</button>
-            </div>
-            <div style="overflow-x:auto">
-              <table class="sc-rows">
-                <thead><tr><th style="width:90px">จุดวัด/ค่าพิกัด</th><th style="width:64px">หน่วย</th><th>รายละเอียด</th><th style="width:95px">Correction</th><th style="width:95px">U, k=2</th><th style="width:85px">เกณฑ์ ±</th><th style="width:70px">หน่วยค่าแก้</th><th style="width:36px"></th></tr></thead>
-                <tbody id="scValueRows"></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button class="btn-reset" type="button" onclick="closeSCEdit()">ยกเลิก</button>
-            <button class="btn-view" type="button" id="scSaveBtn" onclick="saveSC()" style="padding:8px 18px;background:#00695C;color:white;border:none">💾 บันทึก</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODAL: CMC Scope Edit -->
-      <!-- MODAL: CMC Set Edit -->
-      <div class="modal-overlay" id="cmcSetModal" onclick="if(event.target===this)closeCmcSetModal()">
-        <div class="modal-box" style="max-width:640px">
-          <div class="modal-header"><h3 id="cmcSetModalTitle">เพิ่มชุด CMC</h3><button class="btn-close" onclick="closeCmcSetModal()">×</button></div>
-          <div class="modal-body" style="padding:16px 20px">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ปริมาณ (Quantity)</label><input id="csQuantity" type="text" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">Parameter/Item</label><input id="csParameter" type="text" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">สถานะแล็บ</label><select id="csStatus" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"><option>Permanent</option><option>Site</option><option>Temporary</option><option>Mobile</option></select></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">Based on</label><input id="csBasedOn" type="text" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ชนิดค่า</label><select id="csKind" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"><option value="range">ช่วง (range)</option><option value="point">จุด (point)</option></select></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">เลขขอบข่าย</label><input id="csAccred" type="text" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">Revision</label><input id="csRev" type="text" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">เลขฟอร์ม</label><input id="csFormNo" type="text" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ใช้ได้ตั้งแต่</label><input id="csValidFrom" type="date" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ใช้ได้ถึง</label><input id="csValidTo" type="date" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div style="grid-column:1/-1"><label style="font-size:13px"><input id="csActive" type="checkbox" checked> เปิดใช้ชุดนี้</label></div>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button class="btn-reset" type="button" onclick="closeCmcSetModal()">ยกเลิก</button>
-            <button class="btn-view" type="button" onclick="saveCmcSet()" style="padding:8px 18px;background:#00695C;color:white;border:none">💾 บันทึก</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODAL: CMC Row Edit -->
-      <div class="modal-overlay" id="cmcRowModal" onclick="if(event.target===this)closeCmcRowModal()">
-        <div class="modal-box" style="max-width:560px">
-          <div class="modal-header"><h3 id="cmcRowModalTitle">เพิ่มช่วง CMC</h3><button class="btn-close" onclick="closeCmcRowModal()">×</button></div>
-          <div class="modal-body" style="padding:16px 20px">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ลำดับ</label><input id="crSeq" type="number" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div id="crRangeMode" style="display:contents">
-                <div><label style="font-size:12px;font-weight:600;color:var(--text2)">จาก</label><div style="display:flex;gap:6px;margin-top:4px"><input id="crFrom" type="number" step="any" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box"><select id="crFromUnit" style="width:72px;padding:8px 4px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px"><option>mg</option><option selected>g</option><option>kg</option></select></div></div>
-                <div><label style="font-size:12px;font-weight:600;color:var(--text2)">ถึง (เว้นว่าง=เปิดปลาย)</label><div style="display:flex;gap:6px;margin-top:4px"><input id="crTo" type="number" step="any" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box"><select id="crToUnit" style="width:72px;padding:8px 4px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px"><option>mg</option><option selected>g</option><option>kg</option></select></div></div>
-                <div style="grid-column:1/-1"><label style="font-size:13px"><input id="crLowInc" type="checkbox"> รวมขอบล่าง (ช่วงแรกสุด เช่น 1 mg to 20 g)</label></div>
-              </div>
-              <div id="crPointMode" style="display:none;grid-column:1/-1"><label style="font-size:12px;font-weight:600;color:var(--text2)">ค่า nominal</label><div style="display:flex;gap:6px;margin-top:4px"><input id="crPoint" type="number" step="any" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box"><select id="crPointUnit" style="width:72px;padding:8px 4px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px"><option>mg</option><option selected>g</option><option>kg</option></select></div></div>
-              <div style="grid-column:1/-1"><label style="font-size:12px;font-weight:600;color:var(--text2)">ค่า CMC</label><div style="display:flex;gap:6px;margin-top:4px"><input id="crCmc" type="number" step="any" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box"><select id="crCmcUnit" style="width:72px;padding:8px 4px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px"><option>µg</option><option selected>mg</option><option>g</option></select></div></div>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button class="btn-reset" type="button" onclick="closeCmcRowModal()">ยกเลิก</button>
-            <button class="btn-view" type="button" onclick="saveCmcRow()" style="padding:8px 18px;background:#00695C;color:white;border:none">💾 บันทึก</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODAL: Cal Point Preset Edit -->
-      <div class="modal-overlay" id="presetModal" onclick="if(event.target===this)closePresetModal()">
-        <div class="modal-box" style="max-width:520px">
-          <div class="modal-header"><h3 id="presetModalTitle">เพิ่มพรีเซ็ทจุด</h3><button class="btn-close" onclick="closePresetModal()">×</button></div>
-          <div class="modal-body" style="padding:16px 20px;max-height:78vh;overflow:auto">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div style="grid-column:1/-1"><label style="font-size:12px;font-weight:600;color:var(--text2)">ชื่อพรีเซ็ท *</label><input id="presetName" type="text" placeholder="เครื่องชั่ง 30 kg (10 จุด)" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div id="presetMultiInfo" style="grid-column:1/-1;display:none;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface2,rgba(0,0,0,.03));font-size:12px;color:var(--text2)">
-                <strong>🎚️ พรีเซ็ทหลายย่าน (capture จากหน้าสอบเทียบ)</strong>
-                <div style="color:var(--text3);margin:4px 0 8px">แก้ไขจุด/ย่านได้จากหน้าสอบเทียบ แล้วบันทึกเป็นพรีเซ็ทใหม่ · ที่นี่แก้ได้เฉพาะ “ชื่อ”</div>
-                <div id="presetMultiRanges" style="font-family:var(--mono);font-size:11px;line-height:1.6"></div>
-              </div>
-              <div class="presetSingleOnly"><label style="font-size:12px;font-weight:600;color:var(--text2)">พิกัด: จาก (g)</label><input id="presetFrom" type="number" step="any" placeholder="0" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div class="presetSingleOnly"><label style="font-size:12px;font-weight:600;color:var(--text2)">ถึง (g)</label><input id="presetTo" type="number" step="any" placeholder="30000" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div class="presetSingleOnly"><label style="font-size:12px;font-weight:600;color:var(--text2)">หน่วย</label><input id="presetUnit" type="text" placeholder="g" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div class="presetSingleOnly"></div>
-              <div class="presetSingleOnly" style="grid-column:1/-1"><label style="font-size:12px;font-weight:600;color:var(--text2)">จุดสอบ (g) — คั่นด้วยจุลภาค *</label><textarea id="presetPoints" rows="2" placeholder="3000, 6000, 9000, 12000, 15000, 18000, 21000, 24000, 27000, 30000" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px;resize:vertical"></textarea></div>
-
-              <div style="grid-column:1/-1;border-top:1px solid var(--border);padding-top:10px"><label style="font-size:12px;font-weight:700;color:var(--text2)">🔩 ชุดตุ้มมาตรฐานที่ใช้ <span style="font-weight:400;color:var(--text3)">(เลือกได้หลายชุด · ระบบจะผูกตุ้มให้แต่ละจุดเอง)</span></label>
-                <div id="presetWeightSets" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow:auto;font-size:12px"><span style="color:var(--text3)">กำลังโหลดชุดตุ้ม…</span></div></div>
-
-              <div class="presetSingleOnly" style="grid-column:1/-1;border-top:1px solid var(--border);padding-top:10px;margin-bottom:-4px"><label style="font-size:12px;font-weight:700;color:var(--text2)">⚙️ 3.1–3.5 ค่าตั้งต้น <span style="font-weight:400;color:var(--text3)">(ค่าอ่านกรอกตอนสอบ)</span></label></div>
-              <div class="presetSingleOnly"><label style="font-size:12px;font-weight:600;color:var(--text2)">3.1 Preload — จุด (g)</label><input id="presetPlPoint" type="number" step="any" placeholder="30000" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div class="presetSingleOnly"><label style="font-size:12px;font-weight:600;color:var(--text2)">3.2 Repeatability — จุด (g)</label><input id="presetRepPoint" type="number" step="any" placeholder="15000" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div class="presetSingleOnly"><label style="font-size:12px;font-weight:600;color:var(--text2)">3.4 Eccentricity — ตุ้ม (g)</label><input id="presetEccWt" type="number" step="any" placeholder="10000" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-              <div class="presetSingleOnly"><label style="font-size:12px;font-weight:600;color:var(--text2)">รูปจาน (Eccentricity)</label><select id="presetEccPan" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"><option value="0">สี่เหลี่ยม</option><option value="1">กลม</option><option value="2">สามเหลี่ยม</option></select></div>
-              <div class="presetSingleOnly"><label style="font-size:12px;font-weight:600;color:var(--text2)">3.5 Effect of tare — ตุ้ม (g)</label><input id="presetTareWt" type="number" step="any" placeholder="10000" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;box-sizing:border-box;margin-top:4px"></div>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button class="btn-reset" type="button" onclick="closePresetModal()">ยกเลิก</button>
-            <button class="btn-view" type="button" onclick="saveCalPreset()" style="padding:8px 18px;background:#00695C;color:white;border:none">💾 บันทึก</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODAL: Standard Weight -->
-      <div id="swModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center">
-        <div style="background:var(--surface);border-radius:var(--radius);padding:22px 24px;width:min(1040px,97vw);max-height:92vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.3)">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-            <h3 id="swModalTitle" style="margin:0;font-size:16px">⚖️ เพิ่มใบ Cert / ชุดตุ้มมาตรฐาน</h3>
-            <button onclick="closeSWModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text2)">×</button>
-          </div>
-          <div id="swEditNote" style="display:none;background:#fdf0db;border:1px solid #f2dcb0;border-radius:8px;padding:8px 11px;font-size:12px;color:#9a6112;margin-bottom:12px">⚠️ ชุดนี้มีตุ้มที่อนุมัติแล้ว — การแก้ไขจะเปลี่ยนสถานะกลับเป็น "รออนุมัติ" ทั้งชุด ต้องให้ admin อนุมัติใหม่</div>
-          <style>
-            #swModal .swl{font-size:12px;font-weight:600;color:var(--text2)}
-            #swModal .swin{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:var(--font);background:var(--bg);box-sizing:border-box;margin-top:4px}
-            #swModal .swseclbl{font-weight:700;font-size:12.5px;margin:14px 0 8px;padding-top:10px;border-top:1px dashed var(--border)}
-            #swModal table.swrt{border-collapse:collapse;width:100%;font-size:12px}
-            #swModal table.swrt th{background:#eef4f3;padding:6px 7px;font-size:10.5px;font-weight:700;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap;text-align:center}
-            #swModal table.swrt td{padding:3px 5px;border-bottom:1px solid #eef2f1}
-            #swModal .swrin{width:100%;padding:6px 7px;border:1px solid var(--border);border-radius:7px;font-size:12px;font-family:var(--font);background:var(--bg);box-sizing:border-box;text-align:center}
-            #swModal .swrin.l{text-align:left}
-            #swModal .sw-rowdel{border:none;background:#fbe9e7;color:#c0392b;border-radius:7px;padding:5px 9px;cursor:pointer;font-size:12px}
-          </style>
-
-          <div class="swseclbl" style="color:#0b5e6d;margin-top:0;padding-top:0;border-top:none">📋 ข้อมูลใบ Cert / ชุด (กรอกครั้งเดียวใช้ทั้งชุด)</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
-            <div><label class="swl">ชุด (Set code) *</label><input id="swSetCode" class="swin" type="text" placeholder="CLCLCS01"></div>
-            <div><label class="swl">Class</label><select id="swClass" class="swin"><option value="E1">E1</option><option value="E2" selected>E2</option><option value="F1">F1</option><option value="F2">F2</option><option value="M1">M1</option><option value="M2">M2</option></select></div>
-            <div><label class="swl">S/N (ชุด)</label><input id="swSerial" class="swin" type="text" placeholder="15839"></div>
-            <div><label class="swl">ยี่ห้อ / Manufacturer</label><input id="swBrand" class="swin" type="text" placeholder="Mettler Toledo"></div>
-            <div><label class="swl">Cert. No. (ใบล่าสุด)</label><input id="swCertNo" class="swin" type="text" placeholder="MM-0111-25"></div>
-            <div><label class="swl">Cert. No. ครั้งก่อน</label><input id="swPrevCert" class="swin" type="text" placeholder="MM-0093-21"></div>
-            <div><label class="swl">ไฟล์ Cert ปัจจุบัน (PDF)</label><input id="swCertFile" class="swin" type="file" accept="application/pdf" onchange="swPickCertFile('current', this)"><div id="swCertFileStatus" style="font-size:11.5px;margin-top:4px">— ยังไม่มีไฟล์ —</div></div>
-            <div><label class="swl">ไฟล์ Cert ครั้งก่อน (PDF)</label><input id="swPrevCertFile" class="swin" type="file" accept="application/pdf" onchange="swPickCertFile('prev', this)"><div id="swPrevCertFileStatus" style="font-size:11.5px;margin-top:4px">— ยังไม่มีไฟล์ —</div></div>
-            <div><label class="swl">วันสอบเทียบ</label><input id="swCalDate" class="swin" type="date" oninput="autoCalcSWDue()"></div>
-            <div><label class="swl">รอบ (ปี)</label><select id="swCalFrequency" class="swin" onchange="autoCalcSWDue()"><option value="1">1 ปี</option><option value="2" selected>2 ปี</option></select></div>
-            <div><label class="swl">ครบกำหนด (Due)</label><input id="swDueDate" class="swin" type="date"></div>
-          </div>
-
-          <div class="swseclbl" style="color:#0b5e6d">⚖️ ลูกตุ้มในชุด <span style="font-weight:400;color:var(--text3)">— ค่าแก้/U/ครั้งก่อน รายลูก</span></div>
-          <div style="overflow-x:auto">
-            <table class="swrt">
-              <thead><tr>
-                <th style="text-align:left;min-width:90px">ค่าพิกัด *</th>
-                <th style="min-width:60px">หน่วย</th>
-                <th style="min-width:56px" title="เครื่องหมายแยกตุ้มค่าซ้ำ เช่น 2 กับ 2*">Mark</th>
-                <th style="min-width:110px;text-align:left" title="S/N รายลูก — เว้นว่าง = ใช้ S/N ของชุด">S/N</th>
-                <th style="min-width:140px;text-align:left">ID.No.</th>
-                <th style="min-width:110px">ค่าแก้ (g)</th>
-                <th style="min-width:100px">U, k=2 (mg)</th>
-                <th style="min-width:130px;background:#efe9f8;color:#5a3c86">ค่าแก้ครั้งก่อน (g)</th>
-                <th style="width:42px"></th>
-              </tr></thead>
-              <tbody id="swRows"></tbody>
-            </table>
-          </div>
-          <button type="button" onclick="addSWRow()" style="margin-top:8px;padding:7px 14px;background:#e8f5f3;color:#0b5e6d;border:1px dashed #0b5e6d;border-radius:8px;font-family:var(--font);font-size:12.5px;font-weight:600;cursor:pointer">+ เพิ่มลูกตุ้ม</button>
-
-          <div class="modal-footer" style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end">
-            <button class="btn-secondary" onclick="closeSWModal()">ยกเลิก</button>
-            <button class="btn-add" onclick="saveSWSet()">💾 บันทึกทั้งชุด</button>
-          </div>
-        </div>
-      </div>
-
-<!-- BOTTOM NAV (mobile only) -->
+      <!-- BOTTOM NAV (mobile only) -->
 <div class="bottom-nav" style="display:none">
   <button type="button" class="mobile-nav-item" data-page="home" onclick="showPage('home')"><span>⌂</span><span>หน้าแรก</span></button>
   <button type="button" class="mobile-nav-item" data-page="list" onclick="showPage('list')"><span>📑</span><span>รายการ</span></button>
@@ -3812,7 +3345,6 @@ body.app-mode textarea:focus {
       <button type="button" data-page="plan" onclick="axMobileGo('plan')"><span>📅</span><b>แผนสอบเทียบ</b></button>
       <button type="button" onclick="axMobileGo('cert')"><span>🏷️</span><b>ลำดับเลข Cert</b></button>
       <button type="button" onclick="axMobileGo('repairs')" class="ax-mobile-more-repair"><span>🔧</span><b>งานซ่อม</b><i id="bnavRepairBadge">0</i></button>
-      <button type="button" onclick="axMobileGo('weights')"><span>📜</span><b>Cert Reference</b></button>
       <button type="button" onclick="axMobileGo('admin')" id="axMobileMoreAdmin" style="display:none"><span>👥</span><b>จัดการผู้ใช้</b></button>
       <button type="button" onclick="axMobileGo('audit')" id="axMobileMoreAudit" style="display:none"><span>📋</span><b>Audit Log</b></button>
     </div>
@@ -4378,13 +3910,9 @@ body.app-mode textarea:focus {
 <script src="js/05-audit.js?v=20260622-audit-fit"></script>
 <script src="js/06b-import-register.js?v=20260803-split"></script>
 <script src="js/07-notifications.js?v=20260610-notif-cancel-fix"></script>
-<script src="js/08-weights.js?v=20260914-reference1"></script>
 <script src="js/09-cert.js?v=20260803-deadcode"></script>
 <script src="js/10-router.js?v=20261110-list-facets"></script>
 <script src="js/11-import-template-selection.js?v=20260611-balance-mass-split"></script>
-<script src="js/12-standard-certs.js?v=20260914-reference1"></script>
-<script src="js/13-cmc.js?v=20260618-cmc"></script>
-<script src="js/14-cal-presets.js?v=20260630-presetsetup2"></script>
 <script src="js/16-repairs.js?v=20260908-filter1"></script>
 <script src="js/18-asset-out.js?v=20260911-asset-out2"></script>
 <script src="js/22-users.js?v=20260908-filter1"></script>
@@ -4395,7 +3923,6 @@ body.app-mode textarea:focus {
 <script src="js/28-kpi.js?v=20260914-kpi1"></script>
 <script src="js/31-kpi-types.js?v=20260914-kpi1"></script>
 <script src="js/29-calibration-work.js?v=20260908-filter1"></script>
-<script src="js/30-reference-library.js?v=20260914-reference1"></script>
 
 <!-- IMPORT EXCEL MODAL -->
 <div class="modal-overlay" id="importModal">

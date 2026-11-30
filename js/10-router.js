@@ -3,9 +3,10 @@
 // ====================================================
 function showPage(page) {
   if (page === 'kpi') { showPage('dashboard'); dashSetTab('kpi'); return; }
+  if (page === 'weights') page = 'dashboard';
   const requestedHistory = page === 'calrecs';
   if (page === 'calrecs') page = 'plan';
-  const pages = ['dashboard','list','audit','admin','plan','weights','cert','repairs','gate'];
+  const pages = ['dashboard','list','audit','admin','plan','cert','repairs','gate'];
   pages.forEach(p => {
     const el = document.getElementById('page' + p.charAt(0).toUpperCase() + p.slice(1));
     if (el) el.style.display = page === p ? 'block' : 'none';
@@ -22,7 +23,6 @@ function showPage(page) {
     audit: ['Audit Log','ประวัติการเปลี่ยนแปลง'],
     admin: ['จัดการผู้ใช้','ตั้งค่าบัญชีและสิทธิ์'],
     plan: ['แผนสอบเทียบ','จัดทำ ติดตาม และตรวจสอบชุดงานสอบเทียบ'],
-    weights: ['📜 ใบ Cert Reference','ทะเบียนใบ Cert อ้างอิงและค่ามาตรฐาน'],
     cert: ['🏷️ ออก Cert','บันทึกการออกหมายเลขใบรับรองผลการสอบเทียบ'],
     repairs: ['🔧 งานซ่อม','แจ้งซ่อม ติดตามสถานะ และประวัติการซ่อมเครื่องมือ'],
     gate: ['📤 นำของออกนอกสถานที่','ใบขออนุญาตนำทรัพย์สินออกนอกบริษัท'],
