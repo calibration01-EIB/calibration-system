@@ -1,5 +1,4 @@
-/* ============================================================
-   theme-aqua.css — ธีมจากดีไซน์ "Calibration App" (claude.ai/design)
+/* =====================================================   theme-aqua.css — ธีมจากดีไซน์ "Calibration App" (claude.ai/design)
    โหลด "หลังสุด" ต่อจาก <style> ใน index.html เพื่อทับ !important เดิม
    โครงใหม่: top header (82px) + หน้าแรก (Home) แทน sidebar
    ============================================================ */
@@ -349,9 +348,6 @@ table th span { color: var(--thsub) !important; font-weight: 500 !important; fon
 table td { border: 1px solid var(--border2) !important; color: var(--ink2); }
 .cmc-tbl thead, .cmc-tbl thead tr, .cmc-tbl thead th,
 .ao-hist thead th,
-#certHistTable thead tr, #certHistTable thead th,
-#certHistTable thead.cert-table-head, #certHistTable thead.cert-table-head tr,
-#certHistTable thead.cert-table-head th.cert-th,
 #auditLogTable thead.audit-table-head, #auditLogTable thead.audit-table-head tr,
 #auditLogTable thead.audit-table-head th.audit-th {
   background: var(--thead) !important; color: var(--deep) !important;
@@ -745,7 +741,7 @@ tbody tr:hover td { background: #f6fafd !important; }
 #app #pageList .ax-expand-row[open] .ax-expand-chevron { transform: rotate(180deg); }
 #app #pageList .ax-expand-content { padding: 0 14px 12px; border-top: 1px solid var(--line); }
 #app #pageList .ax-expand-fields {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch;
+  display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: stretch;
   gap: 8px; margin: 0; padding: 12px 0 4px;
 }
 #app #pageList .ax-expand-field {
@@ -756,6 +752,9 @@ tbody tr:hover td { background: #f6fafd !important; }
 #app #pageList .ax-expand-field dt { display: flex; align-items: center; margin: 0; padding: 9px 10px; border-right: 1px solid var(--line); background: #f7fafc; color: var(--text3); font-size: 11.5px; font-weight: 650; line-height: 1.4; }
 #app #pageList .ax-expand-field dd { display: flex; align-items: center; min-width: 0; margin: 0; padding: 9px 11px; color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
 #app #pageList .ax-expand-field .ax-ml { align-items: flex-start; white-space: normal; }
+#app #pageList .ax-expand-photo-field dd { justify-content: center; min-height: 72px; padding: 4px; }
+#app #pageList .ax-expand-photo-field img { display: block; width: 96px; height: 64px; max-width: 100%; object-fit: contain; border-radius: 5px; }
+#app #pageList .ax-expand-photo-empty { color: var(--text3); font-size: 10.5px; font-weight: 600; text-align: center; }
 #app #pageList .ax-expand-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 9px; padding-top: 13px; }
 #app #pageList .ax-expand-detail { min-height: 36px; padding: 7px 12px; border: 1px solid var(--accent-br); border-radius: 8px; background: var(--accent-light); color: var(--accent-h); font-family: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
 #app #pageList .ax-expand-detail:hover, #app #pageList .ax-expand-detail:focus-visible { background: var(--accent); color: #fff; outline: none; }
@@ -967,91 +966,11 @@ tbody tr:hover td { background: #f6fafd !important; }
   .ax-search--sm { min-width: 0; flex: 1 1 100%; }
 }
 
-/* ---------- 7e) หน้าลำดับเลข Cert (ทรงแบบฟอร์ม FRM-CAL95) ---------- */
-.ax-formcard {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
-  padding: 26px 28px 24px; display: flex; flex-direction: column; gap: 20px;
-}
-.ax-formcard-head { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.ax-formcard-head h2 {
-  margin: 0; font-size: 22px; font-weight: 700; color: var(--text);
-  text-align: center; line-height: 1.4;
-}
-.ax-formcard-pick { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.ax-formcard-pick > span { font-size: 16.5px; color: var(--ink2); }
-#app select.ax-underline-select {
-  padding: 9px 12px !important; border: none !important;
-  border-bottom: 1.5px solid var(--text) !important; border-radius: 0 !important;
-  background: transparent !important; font-family: inherit;
-  font-size: 16.5px !important; font-weight: 600; color: #0f2837 !important;
-  cursor: pointer; min-width: 300px; outline: none;
-}
-.ax-formcard-range { margin: 0; font-size: 15px; color: var(--text2); text-align: center; }
-.ax-formcard-tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-#app .ax-formcard-tools select {
-  padding: 9px 13px !important; border: 1.5px solid var(--line) !important;
-  border-radius: var(--r-ctl) !important; background: var(--surface) !important;
-  font-family: inherit; font-size: 14.5px !important; color: var(--ink) !important;
-  cursor: pointer; outline: none;
-}
-#app .ax-formcard .table-wrap {
-  height: auto !important; min-height: 0 !important; max-height: none !important;
-  overflow-x: auto !important; overflow-y: visible !important;
-  background: transparent !important; border: none !important;
-  border-radius: 0 !important; box-shadow: none !important;
-}
+/* Shared footer used by record tables. */
 .ax-formcard-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
 .ax-formcard-foot > span { font-size: 15px; color: var(--text2); }
-#certHistPager { align-items: center; gap: 12px; }
-#certHistPageLabel { font-size: 15px; font-weight: 700; color: var(--text); min-width: 92px; text-align: center; }
-#app #certHistPrev:disabled, #app #certHistNext:disabled { opacity: .45; cursor: not-allowed; }
-
-/* ตารางทะเบียนเลข — เส้นเข้มกว่าตารางอื่นให้ดูเป็นแบบฟอร์ม */
-#app .ax-table-cert { min-width: 1320px; }
-#app .ax-table-cert th {
-  border: 1px solid #9db2c3 !important; background: #eef4f8 !important; padding: 12px 10px !important;
-}
-#app .ax-table-cert td { border: 1px solid #c6d4de !important; padding: 12px 10px; }
-#app .ax-table-cert th.c-no { width: 74px; }
-#app .ax-table-cert th.c-cert { width: 190px; }
-#app .ax-table-cert th.c-date { width: 130px; }
-#app .ax-table-cert th.c-name { min-width: 300px; text-align: left; }
-#app .ax-table-cert th.c-req, #app .ax-table-cert th.c-issuer,
-#app .ax-table-cert th.c-owner { width: 130px; }
-#app .ax-table-cert th.c-job { width: 120px; }
-#app .ax-table-cert th.c-act { width: 190px; }
-#app .ax-table-cert td.c-name { text-align: left; }
-#app .ax-table-cert td.c-no { font-weight: 600; }
-#app .ax-table-cert td.c-req, #app .ax-table-cert td.c-job {
-  font-family: var(--ff-num); font-size: 14.5px; white-space: nowrap;
-}
-#app .ax-table-cert td.c-issuer, #app .ax-table-cert td.c-owner { font-size: 14.5px; }
-#app .ax-table-cert td.c-date { white-space: nowrap; }
-#app .ax-table-cert tbody tr:nth-child(even) td { background: var(--surface2) !important; }
-#app .ax-table-cert tbody tr.is-approved td { background: #f2faf6 !important; }
-#app .ax-table-cert tbody tr { cursor: default; }
-
-.ax-certcell { display: flex; flex-direction: column; gap: 4px; align-items: center; }
-.ax-certcell b { font-family: var(--ff-num); font-size: 15.5px; font-weight: 700; color: #0f2837; }
-.ax-cert-rev {
-  padding: 3px 10px; border-radius: 999px; background: #fdeed6; color: #ba7517;
-  font-size: 13px; font-weight: 600; white-space: nowrap;
-}
-.ax-certname { display: flex; flex-direction: column; gap: 3px; }
-.ax-certname > span { font-size: 15.5px; color: var(--ink2); line-height: 1.4; }
-.ax-certids { font-family: var(--ff-num); font-size: 13.5px !important; color: #3d566d !important; }
-.ax-certact { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-
-@media (max-width: 768px) {
-  .ax-formcard { padding: 14px; gap: 14px; }
-  .ax-formcard-head h2 { font-size: 17px; }
-  .ax-formcard-pick > span { font-size: 14.5px; }
-  #app select.ax-underline-select { min-width: 0; width: 100%; font-size: 15px !important; }
-  .ax-formcard-tools { justify-content: stretch; }
-  #app .ax-formcard-tools select { flex: 1 1 46%; }
-}
 
 /* ---------- 7f) หน้า Audit Log ตามดีไซน์ ---------- */
 #app .ax-table-audit { min-width: 1180px; }

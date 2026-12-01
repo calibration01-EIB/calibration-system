@@ -329,7 +329,6 @@ async function loadData(forceRefresh = false) {
     if (typeof loadCalibrationWorkStatusMap === 'function') void loadCalibrationWorkStatusMap();
     if (typeof loadRepairData === 'function') loadRepairData();
     updateNotificationBell();
-    const certEl = document.getElementById("pageCert"); if (certEl && certEl.style.display !== "none" && certEl.offsetParent !== null) loadCertPage();
   };
 
   // โหลดจาก cache ก่อนถ้ายังไม่หมดอายุ

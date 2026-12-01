@@ -6,7 +6,7 @@ function showPage(page) {
   if (page === 'weights') page = 'dashboard';
   const requestedHistory = page === 'calrecs';
   if (page === 'calrecs') page = 'plan';
-  const pages = ['dashboard','list','audit','admin','plan','cert','repairs','gate'];
+  const pages = ['dashboard','list','audit','admin','plan','repairs','gate'];
   pages.forEach(p => {
     const el = document.getElementById('page' + p.charAt(0).toUpperCase() + p.slice(1));
     if (el) el.style.display = page === p ? 'block' : 'none';
@@ -23,7 +23,6 @@ function showPage(page) {
     audit: ['Audit Log','ประวัติการเปลี่ยนแปลง'],
     admin: ['จัดการผู้ใช้','ตั้งค่าบัญชีและสิทธิ์'],
     plan: ['แผนสอบเทียบ','จัดทำ ติดตาม และตรวจสอบชุดงานสอบเทียบ'],
-    cert: ['🏷️ ออก Cert','บันทึกการออกหมายเลขใบรับรองผลการสอบเทียบ'],
     repairs: ['🔧 งานซ่อม','แจ้งซ่อม ติดตามสถานะ และประวัติการซ่อมเครื่องมือ'],
     gate: ['📤 นำของออกนอกสถานที่','ใบขออนุญาตนำทรัพย์สินออกนอกบริษัท'],
     kpi: ['📈 KPI งานสอบเทียบ','ผลการดำเนินงานเทียบกับแผน'],
@@ -42,7 +41,6 @@ function showPage(page) {
     })();
   }
   if (requestedHistory && typeof cwSetPrimaryTab === 'function') cwSetPrimaryTab('history');
-  if (page === 'weights') { switchSWTab('certs'); }
   if (page === 'admin') loadUsers();
   if (page === 'audit') loadAuditLogs();
   if (page === 'gate') {
@@ -55,14 +53,6 @@ function showPage(page) {
   if (page === 'kpi') {
     const waitAndLoad = (attempt) => {
       if ((allData && allData.length > 0) || attempt > 20) { loadKpiPage(); return; }
-      setTimeout(() => waitAndLoad(attempt + 1), 200);
-    };
-    waitAndLoad(0);
-  }
-  if (page === 'cert') {
-    const waitAndLoad = (attempt) => {
-      if (allData && allData.length > 0) { loadCertPage(); return; }
-      if (attempt > 20) { loadCertPage(); return; }
       setTimeout(() => waitAndLoad(attempt + 1), 200);
     };
     waitAndLoad(0);

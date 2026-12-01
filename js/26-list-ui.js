@@ -409,11 +409,60 @@ function listExpandField(label, value, multi = false) {
   return `<div class="ax-expand-field"><dt>${label}</dt><dd>${content}</dd></div>`;
 }
 
+function listExpandPhotoField(d) {
+  return `<div class="ax-expand-field ax-expand-photo-field"><dt>รูปเครื่องมือ</dt><dd data-expand-photo-id="${Number(d.id) || 0}"><span class="ax-expand-photo-empty">เปิดเพื่อโหลดรูป</span></dd></div>`;
+}
+
+async function loadListExpandPhoto(details) {
+  if (!details?.open) return;
+  const photoCell = details.querySelector('[data-expand-photo-id]');
+  const id = Number(photoCell?.dataset.expandPhotoId) || 0;
+  if (!photoCell || !id || photoCell.dataset.loading === 'true') return;
+
+  const cached = LIST_PHOTO_CACHE.get(id);
+  const existingImage = photoCell.querySelector('img');
+  if (existingImage && cached?.expiresAt - LIST_PHOTO_REFRESH_MARGIN_MS > Date.now()) return;
+  if (existingImage) existingImage.remove();
+
+  const rows = typeof allData !== 'undefined' && Array.isArray(allData) ? allData : [];
+  const instrument = rows.find(row => Number(row.id) === id);
+  if (!instrument) return;
+
+  photoCell.dataset.loading = 'true';
+  photoCell.innerHTML = '<span class="ax-expand-photo-empty">กำลังโหลดรูป...</span>';
+  const result = await loadListSpecPhoto(instrument);
+  delete photoCell.dataset.loading;
+  if (!photoCell.isConnected) return;
+
+  if (result?.state !== 'ready' || !result.url) {
+    photoCell.innerHTML = '<span class="ax-expand-photo-empty">ยังไม่มีรูป</span>';
+    return;
+  }
+
+  const img = document.createElement('img');
+  img.src = result.url;
+  img.alt = `รูปเครื่องมือ ${instrument.id_code || ''}`.trim();
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.addEventListener('error', () => {
+    img.remove();
+    if (details.open && photoCell.dataset.retried !== 'true') {
+      photoCell.dataset.retried = 'true';
+      LIST_PHOTO_CACHE.delete(id);
+      void loadListExpandPhoto(details);
+    } else {
+      photoCell.innerHTML = '<span class="ax-expand-photo-empty">โหลดรูปไม่สำเร็จ</span>';
+    }
+  }, { once: true });
+  photoCell.replaceChildren(img);
+}
+
 function listExpandFieldsHtml(d) {
   const displayType = typeof getDisplayInstrumentType === 'function' ? getDisplayInstrumentType(d) : d.instrument_type;
   const location = [d.department, d.division, d.location].filter(Boolean).join(' · ');
   const calibration = [d.cal_type === 'ภายใน' ? '✓ ภายใน' : '', d.cal_type === 'ภายนอก' ? '✓ ภายนอก' : ''].filter(Boolean).join(' · ') || '–';
   return [
+    listExpandPhotoField(d),
     listExpandField('ประเภทเครื่องมือ', displayType || '–'),
     listExpandField('รหัสเครื่องจักร', d.machine_name),
     listExpandField('เลขที่ใบรับรอง (CERT)', d.cert_no),
@@ -440,7 +489,7 @@ function listExpandRowHtml(d, index) {
   const brandModel = [d.brand, d.model].filter(Boolean).join(' / ') || '–';
   const fields = listExpandFieldsHtml(d);
   return `<tr><td colspan="7" class="ax-expand-table-row">
-    <details class="ax-expand-row${p.cancelled ? ' is-cancelled' : ''}" data-instrument-id="${id}">
+    <details class="ax-expand-row${p.cancelled ? ' is-cancelled' : ''}" data-instrument-id="${id}" ontoggle="loadListExpandPhoto(this)">
       <summary class="ax-expand-summary">
         <span class="ax-expand-index">${index + 1}</span>
         <span class="ax-expand-identity"><span class="ax-expand-kind" style="background:${color}1a;color:${color}">${escapeHtmlText(letter)}</span><strong>${listMultiHtml(d.instrument_name)}</strong></span>
@@ -474,7 +523,7 @@ function listMobileCardHtml(d, index) {
   const [letter, , color] = regTypeMeta(displayType, d);
   const brandModel = [d.brand, d.model].filter(Boolean).join(' / ') || '–';
   const due = d.due_date ? formatDate(d.due_date) : 'ไม่ระบุ';
-  return `<details class="ax-mobile-list-card${status.cancelled ? ' is-cancelled' : ''}" data-instrument-id="${id}">
+  return `<details class="ax-mobile-list-card${status.cancelled ? ' is-cancelled' : ''}" data-instrument-id="${id}" ontoggle="loadListExpandPhoto(this)">
     <summary class="ax-mobile-list-summary">
       <span class="ax-mobile-list-index">${index + 1}</span>
       <span class="ax-mobile-list-kind" style="background:${color}1a;color:${color}">${escapeHtmlText(letter)}</span>

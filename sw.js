@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calibration-app-v188';
+const CACHE_NAME = 'calibration-app-v189';
 const IMPORT_TEMPLATE_SELECTION_SCRIPT = './js/11-import-template-selection.js?v=20260611-balance-mass-split';
 const RETIRED_ASSET_PATHS = Object.freeze([
   'js/06-plan.js', 'js/15-plan-export.js', 'js/17-frm-cross-month.js', 'assets/frm-eib04-template.xlsx',
@@ -22,7 +22,6 @@ const APP_SHELL = [
   './assets/home-hero-calibration-lab-v2.webp',
   './assets/tiles/01_dashboard.png',
   './assets/tiles/02_instrument_list.png',
-  './assets/tiles/04_cert_number.png',
   './assets/tiles/06_calibration_planning.png',
   './assets/tiles/08_repair.png',
   './assets/tiles/09_offsite_equipment.png',
@@ -35,7 +34,6 @@ const APP_SHELL = [
   './js/05-audit.js?v=20260622-audit-fit',
   './js/06b-import-register.js?v=20260803-split',
   './js/07-notifications.js?v=20260610-notif-cancel-fix',
-  './js/09-cert.js?v=20260803-deadcode',
   './js/10-router.js?v=20261124-mobile-expand2',
   './js/16-repairs.js?v=20260908-filter1',
   './js/18-asset-out.js?v=20260911-asset-out2',

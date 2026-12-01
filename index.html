@@ -139,41 +139,6 @@ table td, table th { white-space: nowrap; }
 table td { font-size: 12px !important; padding: 5px 10px !important; color: #1a2e2c !important; font-weight: 500; }
 table th { font-size: 11px !important; padding: 6px 10px !important; color: #ffffff !important; font-weight: 700; }
 thead { background: #00897B; position: sticky; top: 0; z-index: 3; }
-#certHistTable { width: 100% !important; min-width: 0 !important; table-layout: auto; border: 1px solid #bfd9d5; border-collapse: collapse !important; border-radius: 8px; overflow: hidden; }
-#certHistTable thead tr { background: #00695C !important; }
-#certHistTable thead th { background: #00695C !important; color: #fff !important; font-size: 12px !important; font-weight: 800; line-height: 1.35; letter-spacing: 0; text-transform: none; padding: 9px 10px !important; border-right: 1px solid rgba(255,255,255,.28) !important; border-bottom: 1px solid #00564b !important; }
-#certHistTable thead th:last-child { border-right: none !important; }
-#certHistTable tbody td { color: var(--text) !important; font-size: 11.5px !important; font-weight: 600; line-height: 1.35; padding: 8px 9px !important; border-right: 1px solid var(--border) !important; border-bottom: 1px solid var(--border) !important; vertical-align: middle; overflow: visible; text-overflow: clip; }
-#certHistTable tbody td:last-child { border-right: none !important; }
-#certHistTable tbody tr:last-child td { border-bottom: none !important; }
-#certHistoryTableWrap { overflow-x: hidden !important; }
-#certHistTable th:nth-child(1), #certHistTable td:nth-child(1) { width: 34px; }
-#certHistTable th:nth-child(2), #certHistTable td:nth-child(2),
-#certHistTable th:nth-child(3), #certHistTable td:nth-child(3),
-#certHistTable th:nth-child(5), #certHistTable td:nth-child(5),
-#certHistTable th:nth-child(6), #certHistTable td:nth-child(6),
-#certHistTable th:nth-child(7), #certHistTable td:nth-child(7),
-#certHistTable th:nth-child(8), #certHistTable td:nth-child(8) { width: 1%; white-space: nowrap !important; }
-#certHistTable th:nth-child(4), #certHistTable td:nth-child(4) { width: auto; min-width: 220px; white-space: normal !important; }
-#certHistTable th:nth-child(9), #certHistTable td:nth-child(9) { width: 1%; min-width: 118px; white-space: normal !important; }
-#certHistTable th:nth-child(10), #certHistTable td:nth-child(10) { width: 88px; min-width: 88px; white-space: nowrap !important; }
-#certHistTable .cert-index { text-align: center; color: var(--text2) !important; }
-#certHistTable .cert-number { font-family: var(--mono); font-weight: 800; color: var(--accent) !important; }
-#certHistTable .cert-date, #certHistTable .cert-short { font-size: 11px !important; }
-#certHistTable .cert-instrument { white-space: normal !important; }
-#certHistTable .cert-sub { display: block; margin-top: 2px; color: var(--text3); font-size: 11px; font-weight: 600; }
-#certHistTable .cert-code { font-family: var(--mono); color: var(--text2); font-weight: 700; }
-#certHistTable .cert-status { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
-#certHistTable .cert-status.approved { background: var(--green-light); color: var(--green); }
-#certHistTable .cert-status.pending { background: var(--amber-light); color: var(--amber); }
-#certHistTable .cert-approved-name { display: block; margin-top: 3px; color: var(--text2); font-size: 10px; font-weight: 700; line-height: 1.25; white-space: normal; }
-#certHistTable .cert-approved-at { display: block; margin-top: 1px; color: var(--text3); font-size: 9.5px; font-weight: 600; line-height: 1.25; white-space: normal; }
-#certHistTable .cert-actions { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
-#certHistTable .cert-action-btn { width: 27px; min-width: 27px; min-height: 26px; border-radius: 6px; padding: 2px 4px; cursor: pointer; font-size: 12px; line-height: 1; }
-#certHistTable .cert-action-approve { background: var(--green-light); border: 1px solid #43a047; color: var(--green); }
-#certHistTable .cert-action-edit { background: var(--accent-light); border: 1px solid var(--accent); color: var(--accent); }
-#certHistTable .cert-action-delete { background: var(--red-light); border: 1px solid var(--red); color: var(--red); }
-#certHistTable .cert-lock { display: inline-flex; align-items: center; min-height: 28px; color: var(--text3); }
 th { padding: 6px 10px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text2); white-space: nowrap; border-bottom: 1.5px solid var(--border); text-transform: uppercase; letter-spacing: .03em; }
 td { padding: 5px 10px; border-bottom: 1px solid var(--border); font-size: 12px; vertical-align: middle; }
 tbody tr:last-child td { border-bottom: none; }
@@ -1038,8 +1003,7 @@ button[onclick^="showPage('plan')"] {
   color: var(--text2) !important;
 }
 .table-wrap,
-.users-table-wrap,
-#pageCert div[style*="overflow:hidden"] {
+.users-table-wrap {
   border-radius: 8px !important;
   border-color: var(--border) !important;
   box-shadow: var(--shadow) !important;
@@ -1065,29 +1029,6 @@ table td {
 }
 tbody tr:nth-child(even) td { background: #fbfdfc !important; }
 tbody tr:hover td { background: #eff8f6 !important; }
-#certHistTable thead.cert-table-head,
-#certHistTable thead.cert-table-head tr {
-  background: #003f37 !important;
-}
-#certHistTable thead.cert-table-head th.cert-th {
-  height: 40px !important;
-  padding: 9px 8px !important;
-  background: #003f37 !important;
-  color: #ffffff !important;
-  font-size: 11.5px !important;
-  font-weight: 900 !important;
-  line-height: 1.25 !important;
-  text-align: left !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  text-shadow: 0 1px 1px rgba(0,0,0,.34);
-  border-right: 1px solid rgba(255,255,255,.3) !important;
-  border-bottom: 2px solid #00a88f !important;
-}
-#certHistTable thead.cert-table-head th.cert-th:last-child {
-  border-right: 0 !important;
-}
 #auditLogTableWrap {
   max-width: 100% !important;
   overflow-x: hidden !important;
@@ -1193,7 +1134,7 @@ tbody tr:hover td { background: #eff8f6 !important; }
   font-weight: 700;
   white-space: nowrap;
 }
-.badge, .days-chip, .btn-cert, #pageNum, #navPlanBadge, #certPendingBadge {
+.badge, .days-chip, .btn-cert, #pageNum, #navPlanBadge {
   border-radius: 999px !important;
 }
 .modal-box {
@@ -1736,12 +1677,6 @@ body.app-mode textarea:focus {
     letter-spacing: 0 !important;
   }
 
-  body.app-mode #pageCert > div[style*="background:var(--surface)"],
-  body.app-mode #pageWeights > div[style*="background:white"] {
-    padding: 14px !important;
-    border-radius: 8px !important;
-  }
-
   body.app-mode #dashboardAuditList {
     max-height: 260px !important;
   }
@@ -1988,81 +1923,11 @@ body.app-mode textarea:focus {
     color: var(--accent) !important;
   }
 
-  body.app-mode #certTypeCards {
-    display: flex !important;
-    grid-template-columns: none !important;
-    overflow-x: auto !important;
-    gap: 8px !important;
-    padding-bottom: 4px;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  body.app-mode #certTypeCards::-webkit-scrollbar {
-    display: none;
-  }
-
-  body.app-mode #certTypeCards > div {
-    flex: 0 0 96px !important;
-    min-height: 72px !important;
-    padding: 8px 7px !important;
-    scroll-snap-align: start;
-  }
-
-  body.app-mode #pageCert > div[style*="justify-content:space-between"] {
-    align-items: stretch !important;
-  }
-
-  body.app-mode #pageCert > div[style*="justify-content:space-between"] > div:last-child {
-    width: 100%;
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-
-  body.app-mode #pageCert button,
-  body.app-mode #pageCert select {
-    min-height: 38px !important;
-    width: 100% !important;
-  }
-
-  body.app-mode #pageCert div[style*="overflow-x:auto"],
   body.app-mode #pageAudit .table-wrap,
-  body.app-mode #pageAdmin .users-table-wrap,
-  body.app-mode #pageWeights .table-wrap {
+  body.app-mode #pageAdmin .users-table-wrap {
     max-width: 100% !important;
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
-  }
-
-  body.app-mode #pageWeights > div:first-child {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-  }
-
-  body.app-mode #pageWeights > div:first-child > div {
-    padding: 13px !important;
-    border-radius: 8px !important;
-  }
-
-  body.app-mode #pageWeights > div:nth-child(2) {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-    padding: 10px !important;
-    border-radius: 8px !important;
-  }
-
-  body.app-mode #pageWeights > div:nth-child(2) input {
-    grid-column: 1 / -1 !important;
-  }
-
-  body.app-mode #pageWeights > div:nth-child(2) input,
-  body.app-mode #pageWeights > div:nth-child(2) select,
-  body.app-mode #pageWeights > div:nth-child(2) button {
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 38px !important;
   }
 
   body.app-mode .modal-overlay.open {
@@ -2071,8 +1936,7 @@ body.app-mode textarea:focus {
     padding: 0 !important;
   }
 
-  body.app-mode .modal-box,
-  body.app-mode #swModal > div {
+  body.app-mode .modal-box {
     width: 100vw !important;
     max-width: 100vw !important;
     max-height: calc(100dvh - 64px) !important;
@@ -2102,13 +1966,11 @@ body.app-mode textarea:focus {
     min-height: 40px !important;
   }
 
-  body.app-mode .modal-body [style*="grid-template-columns:1fr 1fr"],
-  body.app-mode #swModal [style*="grid-template-columns:1fr 1fr"] {
+  body.app-mode .modal-body [style*="grid-template-columns:1fr 1fr"] {
     grid-template-columns: 1fr !important;
   }
 
-  body.app-mode .modal-body [style*="grid-column:span 2"],
-  body.app-mode #swModal [style*="grid-column:span 2"] {
+  body.app-mode .modal-body [style*="grid-column:span 2"] {
     grid-column: auto !important;
   }
 
@@ -2129,10 +1991,6 @@ body.app-mode textarea:focus {
 }
 
 @media (max-width: 420px) {
-  body.app-mode #pageWeights > div:first-child {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
   body.app-mode #topbarSub {
     display: block !important;
   }
@@ -2141,8 +1999,6 @@ body.app-mode textarea:focus {
     grid-template-columns: 1fr !important;
   }
 
-  body.app-mode #pageCert > div[style*="justify-content:space-between"] > div:last-child,
-  body.app-mode #pageWeights > div:nth-child(2),
   body.app-mode .controls-bar {
     grid-template-columns: 1fr !important;
   }
@@ -2189,23 +2045,6 @@ body.app-mode textarea:focus {
 #pageList tr.reg-cancelled td { background: rgba(220, 53, 69, .07); }
 #pageList tr.reg-cancelled td:first-child { box-shadow: inset 4px 0 0 var(--red); }
 
-/* ===== Standard certs (pageWeights tab) ===== */
-.sw-tab { min-height: 38px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; background: white; color: var(--text2); font-weight: 700; font-family: var(--font); font-size: 13px; display: inline-flex; align-items: center; gap: 7px; }
-.sw-tab.active { background: #00695C; border-color: #00695C; color: #fff; }
-.sc-vals { width: 100%; border-collapse: collapse; }
-.sc-vals th { height: 34px; padding: 0 10px; text-align: left; font-size: 11px; background: var(--surface2); border-bottom: 1px solid var(--border); color: var(--text2); font-weight: 700; white-space: nowrap; }
-.sc-vals td { height: 36px; padding: 0 10px; border-bottom: 1px solid var(--border); font-size: 12px; white-space: nowrap; }
-.sc-vals .num, .sc-vals th.num { text-align: right; }
-.sc-pass { color: var(--green); font-weight: 800; }
-.sc-fail { color: var(--red); font-weight: 800; }
-.sc-rows { width: 100%; border-collapse: collapse; }
-.sc-rows th { text-align: left; font-size: 11px; color: var(--text3); padding: 4px; background: var(--surface2); white-space: nowrap; }
-.sc-rows td { padding: 3px; }
-.sc-rows input { width: 100%; min-height: 32px; border: 1px solid var(--border); border-radius: 6px; padding: 0 8px; font-family: var(--font); font-size: 12px; outline: none; box-sizing: border-box; }
-.sc-calc { border: 1px solid #a7e2ef; background: #e4f8fb; border-radius: var(--radius); padding: 12px; margin-top: 12px; }
-.sc-calc-out { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 10px; }
-.sc-calc-out .reg-metric { background: #fff; }
-@media (max-width: 760px) { .sc-calc-out { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .reg-metric-grid, .reg-info-grid { grid-template-columns: 1fr; }
   .reg-info-item.full { grid-column: auto; }
@@ -2562,7 +2401,6 @@ body.app-mode textarea:focus {
         <div class="nav-item" onclick="showPage('plan')" id="nav-plan" style="display:flex;align-items:center;justify-content:space-between"><span style="display:flex;align-items:center;gap:10px"><span class="nav-icon">📅</span> แผนสอบเทียบ</span><span id="navPlanBadge" style="display:none;background:#E53935;color:white;font-size:10px;font-weight:600;padding:1px 7px;border-radius:20px;min-width:18px;text-align:center">0</span></div>
         <div class="nav-item" onclick="showPage('admin')" id="nav-admin" style="display:none"><span class="nav-icon">👥</span> จัดการผู้ใช้</div>
         <div class="nav-item" onclick="showPage('audit')" id="nav-audit" style="display:none"><span class="nav-icon">📋</span> Audit Log</div>
-        <div class="nav-item" onclick="showPage('cert')" id="nav-cert"><span class="nav-icon">🏷️</span> ออก Cert</div>
         <div class="nav-item" onclick="showPage('repairs')" id="nav-repairs" style="display:flex;align-items:center;justify-content:space-between"><span style="display:flex;align-items:center;gap:10px"><span class="nav-icon">🔧</span> งานซ่อม</span><span id="navRepairBadge" style="display:none;background:#E53935;color:white;font-size:10px;font-weight:600;padding:1px 7px;border-radius:20px;min-width:18px;text-align:center">0</span></div>
       </nav>
       <div class="sidebar-user">
@@ -3125,77 +2963,6 @@ body.app-mode textarea:focus {
         </div>
       </div>
 
-      <!-- CERT PAGE -->
-      <div id="pageCert" class="page-content" style="display:none">
-
-        <div class="ax-page-head">
-          <div>
-            <h1>ลำดับเลข Cert</h1>
-            <p>ทะเบียนหมายเลขลำดับใบรับรองผลสอบเทียบและฉบับแก้ไข</p>
-          </div>
-          <div class="ax-head-actions">
-            <button type="button" id="certApproveAllBtn" class="ax-ghost-btn" onclick="approveAllCerts()" style="display:none"><span>✅</span><span>อนุมัติทั้งหมด</span></button>
-            <button type="button" class="ax-ghost-btn" onclick="printCertPage()"><span>🖨️</span><span>Export แบบฟอร์ม FRM-CAL95</span></button>
-            <button type="button" class="ax-primary-btn" onclick="openIssueCertModal()"><span>➕</span><span>ออกเลขลำดับใหม่</span></button>
-          </div>
-        </div>
-
-        <!-- การ์ดทรงแบบฟอร์ม FRM-CAL95 -->
-        <div class="ax-formcard">
-          <div class="ax-formcard-head">
-            <h2>ใบบันทึกการออกหมายเลขลำดับที่ใบรับรองผลการสอบเทียบและการแก้ไข</h2>
-            <div class="ax-formcard-pick">
-              <span>ประเภทของอุปกรณ์เครื่องมือวัด</span>
-              <select id="certHistoryType" onchange="certHistFilterChange()" class="ax-underline-select">
-                <option value="">ทุกประเภท</option>
-              </select>
-            </div>
-            <p class="ax-formcard-range" id="certRangeLabel">–</p>
-          </div>
-
-          <div class="ax-formcard-tools">
-            <select id="certHistoryYear" onchange="certHistFilterChange()">
-              <option value="26">ปี 26 (2026)</option>
-              <option value="27">ปี 27 (2027)</option>
-              <option value="25">ปี 25 (2025)</option>
-            </select>
-            <select id="certHistoryLimit" onchange="certHistFilterChange()">
-              <option value="50">แสดง 50 รายการ/หน้า</option>
-              <option value="100">แสดง 100 รายการ/หน้า</option>
-              <option value="200">แสดง 200 รายการ/หน้า</option>
-            </select>
-          </div>
-
-          <div class="table-wrap" id="certHistoryTableWrap">
-            <table id="certHistTable" class="ax-table ax-table-cert">
-              <thead>
-                <tr>
-                  <th class="c-no">ลำดับที่</th>
-                  <th class="c-cert">หมายเลขใบรับรองผลการสอบเทียบและฉบับแก้ไข</th>
-                  <th class="c-date">วัน-เดือน-ปี<span>ที่ออกเอกสาร</span></th>
-                  <th class="c-name">ชื่ออุปกรณ์ เครื่องมือวัด / ID.NO. หรือ SERIAL NO.</th>
-                  <th class="c-req">หมายเลขใบขอรับบริการ</th>
-                  <th class="c-job">เลขที่ของงาน</th>
-                  <th class="c-issuer">ผู้ออกเอกสาร</th>
-                  <th class="c-owner">ผู้รับผิดชอบ</th>
-                  <th class="c-act">สถานะ / จัดการ</th>
-                </tr>
-              </thead>
-              <tbody id="certHistoryBody"></tbody>
-            </table>
-          </div>
-
-          <div class="ax-formcard-foot">
-            <span id="certHistoryCount"></span>
-            <div id="certHistPager" style="display:none">
-              <button id="certHistPrev" type="button" class="ax-ghost-btn" onclick="certHistGoPage(-1)">‹ ก่อนหน้า</button>
-              <span id="certHistPageLabel"></span>
-              <button id="certHistNext" type="button" class="ax-ghost-btn" onclick="certHistGoPage(1)">ถัดไป ›</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- หน้า งานซ่อม -->
       <div id="pageRepairs" class="page-content" style="display:none">
 
@@ -3343,90 +3110,9 @@ body.app-mode textarea:focus {
       <button type="button" onclick="axMobileGo('dashboard')"><span>📊</span><b>Dashboard</b></button>
 
       <button type="button" data-page="plan" onclick="axMobileGo('plan')"><span>📅</span><b>แผนสอบเทียบ</b></button>
-      <button type="button" onclick="axMobileGo('cert')"><span>🏷️</span><b>ลำดับเลข Cert</b></button>
       <button type="button" onclick="axMobileGo('repairs')" class="ax-mobile-more-repair"><span>🔧</span><b>งานซ่อม</b><i id="bnavRepairBadge">0</i></button>
       <button type="button" onclick="axMobileGo('admin')" id="axMobileMoreAdmin" style="display:none"><span>👥</span><b>จัดการผู้ใช้</b></button>
       <button type="button" onclick="axMobileGo('audit')" id="axMobileMoreAudit" style="display:none"><span>📋</span><b>Audit Log</b></button>
-    </div>
-  </div>
-</div>
-
-<!-- ISSUE CERT MODAL -->
-<div class="modal-overlay" id="issueCertModal">
-  <div class="modal-box" style="max-width:500px">
-    <div class="modal-header">
-      <div>
-        <h3>🏷️ ออกลำดับใบ Cert ใหม่</h3>
-        <div style="font-size:12px;color:var(--text3);margin-top:2px">เลขจะถูกรันอัตโนมัติตามประเภทที่เลือก</div>
-      </div>
-      <button class="btn-close" onclick="closeIssueCertModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <div id="issueCertPreview" style="background:var(--accent-light);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
-        <div style="font-size:24px">🏷️</div>
-        <div>
-          <div style="font-size:11px;color:var(--text3)">เลข Cert ที่จะออก</div>
-          <div style="font-size:20px;font-weight:700;color:var(--accent);font-family:var(--mono)" id="issueCertNo">—</div>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div class="form-group">
-          <label>ประเภท (Type) <span style="color:var(--red)">*</span></label>
-          <select id="icTypeCode" onchange="previewCertNo()" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:13px">
-            <option value="">-- เลือกประเภท --</option>
-            <option value="C">C — pH / Visco / DO</option>
-            <option value="D">D — Calipers</option>
-            <option value="L">L — Length Tools</option>
-            <option value="Q">Q — Flow Meter</option>
-            <option value="R">R — Ruler / Tape</option>
-            <option value="G">G — Moisture</option>
-            <option value="T">T — Temperature</option>
-            <option value="H">H — Tachometer</option>
-            <option value="W">W — Timer</option>
-            <option value="P">P — Pressure</option>
-            <option value="B">B — Balance</option>
-            <option value="M">M — Mass</option>
-            <option value="F">F — Force / Torque</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>วันที่ออกเอกสาร <span style="color:var(--red)">*</span></label>
-          <input type="date" id="icIssueDate" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:13px">
-        </div>
-      </div>
-      <div class="form-group">
-        <label>ID Code</label>
-        <input type="text" id="icIdCode" placeholder="พิมพ์ ID Code เช่น PFB1BB03-WI01" oninput="previewCertNo()" list="icIdCodeList" autocomplete="off">
-        <datalist id="icIdCodeList"></datalist>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div class="form-group">
-          <label>หมายเลขใบขอรับบริการ</label>
-          <input type="text" id="icRequestNo" placeholder="เช่น REQ-001">
-        </div>
-        <div class="form-group">
-          <label>เลขที่ของงาน</label>
-          <input type="text" id="icJobNo" placeholder="เช่น JOB-001">
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div class="form-group">
-          <label>ผู้ออกเอกสาร</label>
-          <input type="text" id="icIssuedBy" placeholder="ชื่อผู้ออกเอกสาร">
-        </div>
-        <div class="form-group">
-          <label>ผู้รับผิดชอบ</label>
-          <input type="text" id="icResponsibleBy" placeholder="ชื่อผู้รับผิดชอบ">
-        </div>
-      </div>
-      <div class="form-group">
-        <label>หมายเหตุ</label>
-        <input type="text" id="icRemark" placeholder="หมายเหตุ (ถ้ามี)">
-      </div>
-    </div>
-    <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:8px;padding:16px 20px;border-top:1px solid var(--border)">
-      <button class="btn-secondary" onclick="closeIssueCertModal()">ยกเลิก</button>
-      <button class="btn-primary" onclick="confirmIssueCert()">✅ ยืนยันออกลำดับใบ Cert</button>
     </div>
   </div>
 </div>
@@ -3902,8 +3588,8 @@ body.app-mode textarea:focus {
          resetFilters, updatePaginationUI, openInstrumentModal, saveInstrument, loadData  (จาก 02/03)
        · 11-import-template-selection.js ห่อ: openImportModal  (จาก 06b)
      ตรวจได้ด้วย: powershell -File tools\verify-app-load.ps1 -->
-<script src="js/00-storage.js?v=20261124-drive-hybrid1"></script>
 <script src="js/00-config.js?v=20260626-config"></script>
+<script src="js/00-storage.js?v=20261124-drive-hybrid1"></script>
 <script src="js/01-core.js?v=20260918-session1"></script>
 <script src="js/02-dashboard.js?v=20261124-mobile-expand1"></script>
 <script src="js/03-instruments.js?v=20261124-mobile-expand1"></script>
@@ -3911,7 +3597,6 @@ body.app-mode textarea:focus {
 <script src="js/05-audit.js?v=20260622-audit-fit"></script>
 <script src="js/06b-import-register.js?v=20260803-split"></script>
 <script src="js/07-notifications.js?v=20260610-notif-cancel-fix"></script>
-<script src="js/09-cert.js?v=20260803-deadcode"></script>
 <script src="js/10-router.js?v=20261124-mobile-expand2"></script>
 <script src="js/11-import-template-selection.js?v=20260611-balance-mass-split"></script>
 <script src="js/16-repairs.js?v=20260908-filter1"></script>
