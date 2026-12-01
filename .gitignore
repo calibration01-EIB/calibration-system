@@ -15,3 +15,9 @@ home-preview.html
 
 # ตั้งค่าเฉพาะเครื่อง ไม่ควรเข้า git
 .claude/settings.local.json
+google-drive-migration-state.json
+google-drive-migration-report.json
+google-drive-dry-run.json
+google-drive-verification-report.json
+.google-drive-migration-state.json
+.google-drive-migration-report.json

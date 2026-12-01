@@ -1,0 +1,2 @@
+[functions.google-drive-storage]
+verify_jwt = false
