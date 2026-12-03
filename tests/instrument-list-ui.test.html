@@ -87,6 +87,9 @@ function text(url) {
   t('CSS จำกัดผลเฉพาะ pageList และ panel ขยายลงด้านล่าง', () => {
     has(CSS, '#app #pageList .ax-filter-card--list', 'scoped list filter');
     has(CSS, '#app #pageList .ax-filter-advanced[hidden]', 'hidden panel');
+    has(CSS, '#app #pageList > .ax-page-head > .ax-head-actions { display: none !important; }', 'mobile hides list actions');
+    has(CSS, '.ax-filter-card--list .ax-filter-row > select:not(.ax-hidden-field) { display: none !important; }', 'mobile hides list selects');
+    has(CSS, '.ax-filter-card--list .ax-filter-meta,', 'mobile hides filter controls');
     ok(/@media \(max-width: 767px\)[\s\S]*?#app #pageList \.ax-filter-row/.test(CSS),
       'mobile filter layout');
   });

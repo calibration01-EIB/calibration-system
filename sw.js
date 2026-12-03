@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calibration-app-v192';
+const CACHE_NAME = 'calibration-app-v193';
 const IMPORT_TEMPLATE_SELECTION_SCRIPT = './js/11-import-template-selection.js?v=20260611-balance-mass-split';
 const RETIRED_ASSET_PATHS = Object.freeze([
   'js/06-plan.js', 'js/15-plan-export.js', 'js/17-frm-cross-month.js', 'assets/frm-eib04-template.xlsx',
@@ -9,11 +9,11 @@ const RETIRED_ASSET_PATHS = Object.freeze([
 const APP_SHELL = [
   './',
   './index.html',
-  './index.html?v=20261203-compact-photo2',
+  './index.html?v=20261203-mobile-search-only1',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './theme-aqua.css?v=20261203-compact-photo2',
+  './theme-aqua.css?v=20261203-mobile-search-only1',
   './assets/ilc-logo-full.png',
   './assets/ilc-logo-symbol.png',
   './assets/nac-thailand.png',

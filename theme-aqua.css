@@ -2312,6 +2312,13 @@ tbody tr:hover td { background: #f6fafd !important; }
 
 /* รายการการ์ดบนมือถือ: ข้อมูลย่อด้านหน้า กดเพื่อเปิดรายละเอียดเดิม */
 @media (max-width: 768px) {
+  /* Mobile instrument list: keep only the search control visible. */
+  #app #pageList > .ax-page-head > .ax-head-actions { display: none !important; }
+  #app #pageList .ax-filter-card--list .ax-filter-row > select:not(.ax-hidden-field) { display: none !important; }
+  #app #pageList .ax-filter-card--list .ax-filter-meta,
+  #app #pageList .ax-filter-card--list .ax-filter-advanced { display: none !important; }
+  #app #pageList .ax-filter-card--list { gap: 0; padding: 10px; margin-bottom: 10px; }
+  #app #pageList .ax-filter-card--list .ax-filter-row { grid-template-columns: minmax(0,1fr); }
   #app #pageList #mobileCardList.mobile-visible {
     display: grid !important;
     grid-template-columns: minmax(0,1fr);
