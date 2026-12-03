@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calibration-app-v189';
+const CACHE_NAME = 'calibration-app-v191';
 const IMPORT_TEMPLATE_SELECTION_SCRIPT = './js/11-import-template-selection.js?v=20260611-balance-mass-split';
 const RETIRED_ASSET_PATHS = Object.freeze([
   'js/06-plan.js', 'js/15-plan-export.js', 'js/17-frm-cross-month.js', 'assets/frm-eib04-template.xlsx',
@@ -9,11 +9,11 @@ const RETIRED_ASSET_PATHS = Object.freeze([
 const APP_SHELL = [
   './',
   './index.html',
-  './index.html?v=20261124-mobile-expand2',
+  './index.html?v=20261203-list-photo-mobile1',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './theme-aqua.css?v=20261124-mobile-expand1',
+  './theme-aqua.css?v=20261203-list-photo-mobile1',
   './assets/ilc-logo-full.png',
   './assets/ilc-logo-symbol.png',
   './assets/nac-thailand.png',
@@ -40,7 +40,7 @@ const APP_SHELL = [
   './js/22-users.js?v=20260908-filter1',
   './js/24-home.js?v=20260915-dashboard-kpi',
   './js/25-dashboard-ui.js?v=20260915-dashboard-kpi',
-  './js/26-list-ui.js?v=20261124-mobile-expand1',
+  './js/26-list-ui.js?v=20261203-list-photo-mobile1',
   './js/27-asset-out-page.js?v=20260911-asset-out2',
   './js/28-kpi.js?v=20260914-kpi1',
   './js/31-kpi-types.js?v=20260914-kpi1',

@@ -259,6 +259,7 @@ const LIST_PHOTO_REFRESH_MARGIN_MS = 60000;
 const LIST_PHOTO_EMPTY_TTL_MS = 300000;
 const LIST_PHOTO_ERROR_TTL_MS = 30000;
 let listPhotoObserver = null;
+let listMobilePhotoObserver = null;
 
 function listSpecCardHtml(d) {
   const id = Number(d.id) || 0;
@@ -305,7 +306,8 @@ async function loadListSpecPhoto(d, forceRefresh = false) {
     if ((LIST_PHOTO_GENERATION.get(id) || 0) !== generation) return { state: 'stale' };
     if (!imgs.length) return listPhotoFallbackResult(id, 'empty', generation);
     const { bySlot } = instPhotoArrange(imgs.map(f => ({ name: f.name })));
-    const cover = bySlot.overview || imgs[0];
+    const overviewPhotos = imgs.filter(f => /^overview_/i.test(f.name)).sort((a, b) => b.name.localeCompare(a.name));
+    const cover = overviewPhotos[0] || bySlot.overview || imgs[0];
     const { data: signed, error: signError } = await sb.storage.from('certificates').createSignedUrl(`${folder}/${cover.name}`, 600);
     if (signError || !signed?.signedUrl) throw (signError || new Error('no signed url'));
     if ((LIST_PHOTO_GENERATION.get(id) || 0) !== generation) return { state: 'stale' };
@@ -380,18 +382,21 @@ function invalidateListPhotoCache(id) {
   const key = Number(id) || 0;
   LIST_PHOTO_GENERATION.set(key, (LIST_PHOTO_GENERATION.get(key) || 0) + 1);
   LIST_PHOTO_CACHE.delete(key);
+  refreshListExpandPhotos(key);
+  refreshMobileListPhotos(key);
   const media = document.querySelector(`[data-list-photo-id="${key}"]`);
-  if (!media) return;
-  media.classList.remove('is-empty');
-  media.classList.add('is-loading');
-  let message = media.querySelector('.ax-spec-photo-message');
-  if (!message) {
-    message = document.createElement('span');
-    message.className = 'ax-spec-photo-message';
-    media.insertBefore(message, media.querySelector('.ax-spec-status'));
+  if (media) {
+    media.classList.remove('is-empty');
+    media.classList.add('is-loading');
+    let message = media.querySelector('.ax-spec-photo-message');
+    if (!message) {
+      message = document.createElement('span');
+      message.className = 'ax-spec-photo-message';
+      media.insertBefore(message, media.querySelector('.ax-spec-status'));
+    }
+    message.textContent = 'กำลังโหลดรูป...';
+    observeListSpecPhotos(document.getElementById('listSpecGrid'));
   }
-  message.textContent = 'กำลังโหลดรูป...';
-  observeListSpecPhotos(document.getElementById('listSpecGrid'));
 }
 window.invalidateListPhotoCache = invalidateListPhotoCache;
 
@@ -410,7 +415,16 @@ function listExpandField(label, value, multi = false) {
 }
 
 function listExpandPhotoField(d) {
-  return `<div class="ax-expand-field ax-expand-photo-field"><dt>รูปเครื่องมือ</dt><dd data-expand-photo-id="${Number(d.id) || 0}"><span class="ax-expand-photo-empty">เปิดเพื่อโหลดรูป</span></dd></div>`;
+  const id = Number(d.id) || 0;
+  const canEdit = typeof currentUser !== 'undefined'
+    && (currentUser?.role === 'admin' || currentUser?.role === 'editor');
+  const actions = canEdit ? `<div class="ax-expand-photo-actions">
+    <button type="button" onclick="event.stopPropagation();uploadInstrumentPhoto(${id},true,'overview')">📷 ถ่ายรูป</button>
+    <button type="button" onclick="event.stopPropagation();uploadInstrumentPhoto(${id},false,'overview')">🖼️ อัปโหลดรูป</button>
+  </div>` : '';
+  return `<div class="ax-expand-field ax-expand-photo-field"><dt>รูปเครื่องมือ</dt><dd data-expand-photo-id="${id}">
+    <div class="ax-expand-photo-content"><div data-expand-photo-preview><span class="ax-expand-photo-empty">เปิดเพื่อโหลดรูป</span></div>${actions}</div>
+  </dd></div>`;
 }
 
 async function loadListExpandPhoto(details) {
@@ -418,9 +432,11 @@ async function loadListExpandPhoto(details) {
   const photoCell = details.querySelector('[data-expand-photo-id]');
   const id = Number(photoCell?.dataset.expandPhotoId) || 0;
   if (!photoCell || !id || photoCell.dataset.loading === 'true') return;
+  const preview = photoCell.querySelector('[data-expand-photo-preview]');
+  if (!preview) return;
 
   const cached = LIST_PHOTO_CACHE.get(id);
-  const existingImage = photoCell.querySelector('img');
+  const existingImage = preview.querySelector('img');
   if (existingImage && cached?.expiresAt - LIST_PHOTO_REFRESH_MARGIN_MS > Date.now()) return;
   if (existingImage) existingImage.remove();
 
@@ -429,13 +445,17 @@ async function loadListExpandPhoto(details) {
   if (!instrument) return;
 
   photoCell.dataset.loading = 'true';
-  photoCell.innerHTML = '<span class="ax-expand-photo-empty">กำลังโหลดรูป...</span>';
+  preview.innerHTML = '<span class="ax-expand-photo-empty">กำลังโหลดรูป...</span>';
   const result = await loadListSpecPhoto(instrument);
   delete photoCell.dataset.loading;
   if (!photoCell.isConnected) return;
+  if (result?.state === 'stale') {
+    if (details.open) void loadListExpandPhoto(details);
+    return;
+  }
 
   if (result?.state !== 'ready' || !result.url) {
-    photoCell.innerHTML = '<span class="ax-expand-photo-empty">ยังไม่มีรูป</span>';
+    preview.innerHTML = `<span class="ax-expand-photo-empty">${result?.state === 'error' ? 'โหลดรูปไม่สำเร็จ' : 'ยังไม่มีรูป'}</span>`;
     return;
   }
 
@@ -451,10 +471,106 @@ async function loadListExpandPhoto(details) {
       LIST_PHOTO_CACHE.delete(id);
       void loadListExpandPhoto(details);
     } else {
-      photoCell.innerHTML = '<span class="ax-expand-photo-empty">โหลดรูปไม่สำเร็จ</span>';
+      preview.innerHTML = '<span class="ax-expand-photo-empty">โหลดรูปไม่สำเร็จ</span>';
     }
   }, { once: true });
-  photoCell.replaceChildren(img);
+  preview.replaceChildren(img);
+}
+
+function refreshListExpandPhotos(id) {
+  const key = Number(id) || 0;
+  if (!key) return;
+  document.querySelectorAll(`[data-expand-photo-id="${key}"]`).forEach(photoCell => {
+    const details = photoCell.closest('details');
+    if (!details?.open) return;
+    delete photoCell.dataset.retried;
+    void loadListExpandPhoto(details);
+  });
+}
+window.refreshListExpandPhotos = refreshListExpandPhotos;
+
+function renderMobileListPhotoState(node, state) {
+  const preview = node?.querySelector('.ax-mobile-photo-preview');
+  const status = node?.querySelector('.ax-mobile-photo-status');
+  if (!preview || !status) return;
+  const labels = { loading: 'กำลังโหลดรูป...', ready: 'มีรูปเครื่องมือ', empty: 'ยังไม่มีรูป', error: 'โหลดรูปไม่สำเร็จ' };
+  status.textContent = labels[state] || labels.empty;
+  preview.classList.toggle('is-loading', state === 'loading');
+  preview.classList.toggle('is-empty', state === 'empty' || state === 'error');
+  preview.replaceChildren();
+  if (state !== 'ready') {
+    const message = document.createElement('span');
+    message.textContent = state === 'empty' ? '＋' : state === 'error' ? '!' : '…';
+    preview.appendChild(message);
+  }
+}
+
+async function loadMobileListPhoto(node, forceRefresh = false, retried = false) {
+  const id = Number(node?.dataset.mobilePhotoId) || 0;
+  if (!node?.isConnected || !id || node.dataset.loading === 'true') return;
+  const rows = typeof filteredData !== 'undefined' && Array.isArray(filteredData) ? filteredData
+    : (typeof allData !== 'undefined' && Array.isArray(allData) ? allData : []);
+  const instrument = rows.find(row => Number(row.id) === id);
+  if (!instrument) return;
+
+  node.dataset.loading = 'true';
+  renderMobileListPhotoState(node, 'loading');
+  const result = await loadListSpecPhoto(instrument, forceRefresh);
+  delete node.dataset.loading;
+  if (!node.isConnected) return;
+  if (result?.state === 'stale') {
+    void loadMobileListPhoto(node, false, retried);
+    return;
+  }
+  if (result?.state !== 'ready' || !result.url) {
+    renderMobileListPhotoState(node, result?.state === 'error' ? 'error' : 'empty');
+    return;
+  }
+
+  const preview = node.querySelector('.ax-mobile-photo-preview');
+  const status = node.querySelector('.ax-mobile-photo-status');
+  if (!preview || !status) return;
+  preview.classList.remove('is-loading', 'is-empty');
+  preview.replaceChildren();
+  const img = document.createElement('img');
+  img.alt = `รูปเครื่องมือ ${instrument.id_code || ''}`.trim();
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.src = result.url;
+  img.addEventListener('load', () => { if (node.isConnected) status.textContent = 'มีรูปเครื่องมือ'; }, { once: true });
+  img.addEventListener('click', event => {
+    event.stopPropagation();
+    if (typeof openPhotoFull === 'function') openPhotoFull(result.url);
+  });
+  img.addEventListener('error', () => {
+    LIST_PHOTO_CACHE.delete(id);
+    if (retried) renderMobileListPhotoState(node, 'error');
+    else void loadMobileListPhoto(node, true, true);
+  }, { once: true });
+  preview.appendChild(img);
+}
+
+function observeMobileListPhotos(root) {
+  if (!root) return;
+  if (listMobilePhotoObserver) listMobilePhotoObserver.disconnect();
+  const nodes = [...root.querySelectorAll('[data-mobile-photo-id]')];
+  const loadNode = node => { void loadMobileListPhoto(node); };
+  if (!('IntersectionObserver' in window)) { nodes.forEach(loadNode); return; }
+  listMobilePhotoObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    listMobilePhotoObserver.unobserve(entry.target);
+    loadNode(entry.target);
+  }), { rootMargin: '160px 0px' });
+  nodes.forEach(node => listMobilePhotoObserver.observe(node));
+}
+
+function refreshMobileListPhotos(id) {
+  const key = Number(id) || 0;
+  if (!key) return;
+  document.querySelectorAll(`[data-mobile-photo-id="${key}"]`).forEach(node => {
+    renderMobileListPhotoState(node, 'loading');
+    void loadMobileListPhoto(node);
+  });
 }
 
 function listExpandFieldsHtml(d) {
@@ -516,6 +632,20 @@ function renderListExpandable(rows, start) {
   </table></div>`;
 }
 
+function listMobilePhotoRowHtml(d) {
+  const id = Number(d.id) || 0;
+  const canEdit = typeof currentUser !== 'undefined'
+    && (currentUser?.role === 'admin' || currentUser?.role === 'editor');
+  const actions = canEdit ? `<span class="ax-mobile-photo-actions">
+    <button type="button" aria-label="ถ่ายรูปเครื่องมือ" title="ถ่ายรูป" onclick="uploadInstrumentPhoto(${id},true,'overview')">📷</button>
+    <button type="button" aria-label="อัปโหลดรูปเครื่องมือ" title="อัปโหลดรูป" onclick="uploadInstrumentPhoto(${id},false,'overview')">＋</button>
+  </span>` : '';
+  return `<div class="ax-mobile-photo-row" data-mobile-photo-id="${id}">
+    <span class="ax-mobile-photo-preview"><span>…</span></span>
+    <span class="ax-mobile-photo-meta"><b>รูปเครื่องมือ</b><small class="ax-mobile-photo-status">กำลังโหลดรูป...</small></span>${actions}
+  </div>`;
+}
+
 function listMobileCardHtml(d, index) {
   const id = Number(d.id) || 0;
   const status = listStatusPill(d);
@@ -523,7 +653,8 @@ function listMobileCardHtml(d, index) {
   const [letter, , color] = regTypeMeta(displayType, d);
   const brandModel = [d.brand, d.model].filter(Boolean).join(' / ') || '–';
   const due = d.due_date ? formatDate(d.due_date) : 'ไม่ระบุ';
-  return `<details class="ax-mobile-list-card${status.cancelled ? ' is-cancelled' : ''}" data-instrument-id="${id}" ontoggle="loadListExpandPhoto(this)">
+  return `<article class="ax-mobile-list-card${status.cancelled ? ' is-cancelled' : ''}">
+  <details class="ax-mobile-list-expand" data-instrument-id="${id}" ontoggle="loadListExpandPhoto(this)">
     <summary class="ax-mobile-list-summary">
       <span class="ax-mobile-list-index">${index + 1}</span>
       <span class="ax-mobile-list-kind" style="background:${color}1a;color:${color}">${escapeHtmlText(letter)}</span>
@@ -538,7 +669,8 @@ function listMobileCardHtml(d, index) {
       <dl class="ax-expand-fields">${listExpandFieldsHtml(d)}</dl>
       <div class="ax-expand-actions">${listActionCell(d, true)}<button type="button" class="ax-expand-detail" onclick="openInstrumentDetail(${id})">เปิดรายละเอียดทั้งหมด</button></div>
     </div>
-  </details>`;
+  </details>${listMobilePhotoRowHtml(d)}
+  </article>`;
 }
 
 function renderListMobileCards(rows, start) {
@@ -551,6 +683,7 @@ function renderListMobileCards(rows, start) {
   host.innerHTML = listRows.length
     ? listRows.map((row, index) => listMobileCardHtml(row, offset + index)).join('')
     : '<div class="ax-mobile-list-empty">ไม่พบเครื่องมือที่ตรงกับตัวกรอง</div>';
+  observeMobileListPhotos(host);
 }
 window.renderListMobileCards = renderListMobileCards;
 

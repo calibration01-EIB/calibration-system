@@ -155,6 +155,25 @@ function text(url) {
   eval(ROUTER_JS);
   eval(LIST_JS);
 
+  t('การ์ดมือถือแสดงแถวรูปนอกปุ่มขยายและจำกัดปุ่มเพิ่มรูปตามสิทธิ์', () => {
+    const instrument = { id: 88, id_code: 'M-88', instrument_name: 'Mobile Balance', instrument_type: 'Balance',
+      brand: 'Brand', model: 'Model', serial_no: 'S-88', asset_no: 'A-88', due_date: '2026-12-31', days_left: 20 };
+    window.normalizeInstrumentUnitText = value => String(value || '');
+    window.formatInstrumentTolerance = value => String(value || '');
+    window.currentUser = { role: 'editor' };
+    const editorCard = listMobileCardHtml(instrument, 0);
+    has(editorCard, 'data-mobile-photo-id="88"', 'lazy mobile photo row');
+    has(editorCard, 'uploadInstrumentPhoto(88,true,\'overview\')', 'camera action');
+    has(editorCard, 'uploadInstrumentPhoto(88,false,\'overview\')', 'upload action');
+    ok(editorCard.indexOf('</details>') < editorCard.indexOf('ax-mobile-photo-row'),
+      'photo controls stay outside the summary toggle');
+    window.currentUser = { role: 'viewer' };
+    const viewerCard = listMobileCardHtml(instrument, 0);
+    ok(viewerCard.indexOf('ax-mobile-photo-actions') === -1, 'viewer does not get upload controls');
+    has(CSS, '#app #pageList .ax-mobile-photo-row', 'mobile photo row layout');
+    delete window.currentUser;
+  });
+
   t('renderer สร้าง native Detail button โดยไม่มี nested interactive card', () => {
     const html = listSpecCardHtml({ id: 7, id_code: 'PFP3BB03-WI01', cert_no: 'CAL-7', due_date: '2027-08-24', days_left: 40, instrument_name: 'Electronic Balance' });
     has(html, '<article class="ax-spec-card" data-instrument-id="7"');
